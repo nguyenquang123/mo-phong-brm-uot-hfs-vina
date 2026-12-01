@@ -1298,66 +1298,62 @@
       font-weight: 500
     }
 
-    @media (max-width: 767px) {
-      .page { padding: 8px 8px 18px; gap: 8px; }
-      .master-top-bar { padding: 6px 8px; gap: 6px; }
-      .top-bar-left, .top-bar-right { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .top-bar-left::-webkit-scrollbar, .top-bar-right::-webkit-scrollbar, .views::-webkit-scrollbar { display: none; }
-      .top-btn, .mode-btn, .lang button { font-size: 11px; padding: 4px 8px; flex-shrink: 0; }
-      .tb-main { padding: 10px 12px; }
-      h1 { font-size: clamp(20px, 5.4vw, 28px); }
-      .sub { font-size: 12px; }
-      .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tb-grid div { padding: 7px 10px; }
-      .vp { height: auto; aspect-ratio: 16 / 9; min-height: 205px; max-height: 48svh; }
-      .hud.tl { top: 6px; left: 6px; right: 6px; gap: 4px; }
-      .chip { padding: 2px 8px 2px 4px; gap: 5px; }
-      .chip b { font-size: 10px; padding: 1px 6px; }
-      .chip span { font-size: 10.5px; max-width: 55vw; }
-      .mode-pill, .zone-pill { font-size: 10px; padding: 3px 7px; }
-      .hud.br { bottom: 6px; left: 6px; right: 6px; justify-content: flex-start; }
-      .views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-      .views button { font-size: 10.5px; padding: 4px 7px; white-space: nowrap; flex-shrink: 0; }
-      .controls { padding: 8px; gap: 6px 8px; }
-      .btn { font-size: 12px; padding: 5px 9px; min-height: 32px; }
-      .btn.primary { min-width: 112px; }
-      .seg { height: 28px; font-size: 10.5px; }
-      .tg { font-size: 11.5px; }
-      .kpi { padding: 8px 10px; }
-      .kpi dd { font-size: 20px; }
-      .lbl .tag { font-size: 10px; padding: 2px 6px 2px 3px; }
+    @media (max-width: 640px), (max-width: 960px) and (max-height: 540px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .page { padding: 6px 8px 16px; gap: 6px; max-width: 100%; overflow-x: hidden; }
+      .master-top-bar { padding: 6px 8px; gap: 5px; flex-wrap: wrap; }
+      .top-bar-left, .top-bar-right { width: 100%; flex-wrap: wrap; gap: 4px; overflow: visible; }
+      .mode-switch { width: 100%; max-width: 100%; flex-wrap: wrap; border-radius: 10px; justify-content: center; }
+      .mode-btn { white-space: normal; text-align: center; font-size: 10px; padding: 4px 7px; flex: 1 1 auto; }
+      .top-btn, .lang button { font-size: 10px; padding: 4px 7px; white-space: normal; }
+      .lang { flex-wrap: wrap; max-width: 100%; }
+      .tb { grid-template-columns: minmax(0, 1fr); }
+      .tb-main { padding: 8px 10px; }
+      .tb-top { gap: 4px 8px; }
+      .eyebrow { font-size: 9px; overflow-wrap: anywhere; }
+      .station-status-pill { font-size: 9.5px; padding: 2px 7px; white-space: normal; max-width: 100%; }
+      h1 { font-size: clamp(15px, 4.3vw, 20px); line-height: 1.18; overflow-wrap: anywhere; }
+      .sub { font-size: 10.5px; line-height: 1.38; margin-top: 3px; }
+      .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 1px solid var(--line); }
+      .tb-grid div { padding: 5px 8px; min-width: 0; }
+      .tb-grid dt { font-size: 8.5px; }
+      .tb-grid dd { font-size: 10px; overflow-wrap: anywhere; }
+      .vp { height: auto; aspect-ratio: 16 / 9; min-height: 190px; max-height: 46svh; }
+      .hud.tl { top: 5px; left: 5px; right: 5px; gap: 4px; }
+      .chip { padding: 2px 7px 2px 4px; gap: 4px; flex-wrap: wrap; max-width: 100%; }
+      .chip b { font-size: 9px; padding: 1px 5px; }
+      .chip span { font-size: 9.5px; white-space: normal; max-width: 100%; }
+      .mode-pill, .zone-pill { font-size: 9px; padding: 2px 6px; white-space: normal; max-width: 100%; }
+      .hud.br { bottom: 5px; left: 5px; right: 5px; justify-content: flex-start; }
+      .views { display: flex; flex-wrap: wrap; gap: 2px; max-width: 100%; overflow: visible; }
+      .views button { font-size: 9.5px; padding: 3px 6px; white-space: normal; }
+      .hint { display: none; }
+      .controls { padding: 6px 8px; gap: 6px; }
+      .btn { font-size: 10.5px; padding: 4px 8px; min-height: 28px; }
+      .btn.primary { min-width: 96px; flex: 1 1 auto; }
+      .timeline { flex: 1 1 100%; min-width: 0; }
+      .seg { height: 24px; font-size: 9.5px; }
+      .speed { min-height: 28px; font-size: 10.5px; padding: 3px 6px; }
+      .toggles { gap: 4px 10px; }
+      .tg { font-size: 10px; gap: 4px; }
+      .tele { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi { padding: 6px 8px; min-width: 0; }
+      .kpi dt { font-size: 8.5px; }
+      .kpi dd { font-size: 17px; }
+      .kpi dd small { font-size: 10px; }
+      .log { padding: 8px; min-width: 0; }
+      .log h3, .panel h3 { font-size: 9.5px; }
+      .log ol { font-size: 10px; max-height: 130px; }
+      .lbl .tag { font-size: 9.5px; padding: 2px 5px 2px 3px; }
+      footer.foot { font-size: 10px; overflow-wrap: anywhere; }
+      .share-inp-wrap { flex-wrap: wrap; }
+      .share-inp-wrap input { min-width: 0; width: 100%; font-size: 10.5px; }
     }
 
     @media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
-      .page { padding: 6px 8px 12px; gap: 6px; }
-      .master-top-bar { padding: 4px 8px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; }
-      .top-bar-left, .top-bar-right { flex-wrap: nowrap; flex-shrink: 0; }
-      .top-btn, .mode-btn, .lang button { font-size: 10.5px; padding: 3px 7px; }
-      .tb { grid-template-columns: minmax(0, 1fr) auto; }
-      .tb-main { padding: 6px 10px; }
-      h1 { font-size: 17px; }
-      .sub { font-size: 11px; margin-top: 2px; line-height: 1.35; }
-      .tb-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); border-left: 1px solid var(--line); border-top: 0; }
-      .tb-grid div { padding: 4px 8px; }
-      .tb-grid dt { font-size: 9px; }
-      .tb-grid dd { font-size: 10.5px; }
-      .vp { width: 100%; height: clamp(215px, calc(100svh - 96px), 400px); }
-      .hud.tl { top: 6px; left: 6px; right: 6px; gap: 4px; }
-      .chip b { font-size: 10px; padding: 1px 6px; }
-      .chip span, .mode-pill, .zone-pill { font-size: 10px; }
-      .hud.br { bottom: 6px; left: 6px; right: 6px; justify-content: flex-start; }
-      .views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-      .views button { font-size: 10.5px; padding: 3px 7px; white-space: nowrap; flex-shrink: 0; }
-      .hint { display: none; }
-      .controls { padding: 6px 8px; gap: 6px 8px; }
-      .btn { font-size: 11px; padding: 4px 8px; min-height: 30px; }
-      .btn.primary { min-width: 100px; }
-      .seg { height: 26px; font-size: 10px; }
-      .speed { min-height: 30px; font-size: 11px; padding: 4px 6px; }
-      .tg { font-size: 11px; }
-      .tele { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 8px; }
-      .kpi { padding: 6px 8px; }
-      .kpi dd { font-size: 19px; }
+      .vp { width: 100%; height: clamp(200px, calc(100svh - 92px), 380px); aspect-ratio: auto; max-height: none; }
+      .tele { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
     }
   </style>
 </head>

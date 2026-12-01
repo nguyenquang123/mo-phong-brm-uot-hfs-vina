@@ -838,46 +838,79 @@
       .footer-content { justify-content: center; text-align: center; }
     }
 
-    @media (max-width: 960px) {
-      .container { padding: 14px 12px 24px; }
-      header { margin-bottom: 16px; }
-      h1 { font-size: clamp(20px, 5.2vw, 34px); margin-bottom: 6px; }
-      .subtitle { font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; }
-      .brand-row { gap: 6px; margin-bottom: 8px; }
-      .brand-tag { font-size: 10px; padding: 4px 10px; }
-      .lang-btn, .wifi-share-btn { font-size: 11.5px; padding: 5px 10px; }
-      .meta-strip { padding: 8px 10px; gap: 6px; margin-bottom: 14px; }
-      .meta-item { padding: 2px 6px; }
-      .meta-item dt { font-size: 9.5px; }
-      .meta-item dd { font-size: 12px; }
-      .compare-banner { padding: 14px; margin-bottom: 16px; gap: 10px; }
-      .compare-banner h2 { font-size: 18px; }
-      .compare-banner p { font-size: 12.5px; }
-      .banner-btns { width: 100%; }
-      .btn-banner { flex: 1 1 180px; justify-content: center; padding: 9px 12px; font-size: 12.5px; }
-      .projects-grid { gap: 14px; margin-bottom: 16px; }
-      .image-showcase { height: auto; aspect-ratio: 16 / 9; min-height: 150px; max-height: 220px; padding: 10px 12px; }
-      .canvas-badge { top: 8px; left: 8px; font-size: 9.5px; padding: 3px 8px; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .card-body { padding: 14px 14px 16px; }
-      .card-title { font-size: 19px; margin-bottom: 10px; }
-      .info-block { padding: 10px 12px; margin-bottom: 10px; }
-      .block-text, .impact-list li { font-size: 12.5px; }
-      .spec-line { flex-wrap: wrap; font-size: 11px; margin: 4px 0 12px; }
-      .btn-launch { padding: 11px 14px; font-size: 13px; }
-      .process-card { padding: 14px 12px; margin-bottom: 16px; }
-      .section-title-row h2 { font-size: 17px; }
-      .g-img-wrap { height: auto; aspect-ratio: 16 / 9; padding: 6px; }
+    @media (max-width: 640px), (max-width: 960px) and (max-height: 540px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .container { padding: 10px 10px 18px; max-width: 100%; overflow-x: hidden; }
+      header { margin-bottom: 12px; }
+      .brand-row { gap: 6px; margin-bottom: 6px; }
+      .brand-tag {
+        font-size: 9px;
+        padding: 3px 8px;
+        letter-spacing: 0.03em;
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+      .tns-badge { padding: 4px 10px; }
+      .tns-badge img { height: 13px; }
+      h1 { font-size: clamp(16px, 4.4vw, 22px); margin-bottom: 5px; line-height: 1.2; overflow-wrap: anywhere; }
+      .subtitle { font-size: 11px; line-height: 1.42; margin-bottom: 10px; }
+      .header-actions { gap: 6px; }
+      .lang-switcher { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+      .lang-btn, .wifi-share-btn { font-size: 10px; padding: 4px 8px; white-space: normal; }
+      .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px 8px; gap: 6px; margin-bottom: 12px; }
+      .meta-item { padding: 2px 4px; min-width: 0; overflow-wrap: anywhere; }
+      .meta-item:nth-child(2n) { border-right: 0; }
+      .meta-item dt { font-size: 8.5px; }
+      .meta-item dd { font-size: 10.5px; }
+      .compare-banner { padding: 11px 12px; margin-bottom: 12px; gap: 8px; }
+      .compare-banner > div { min-width: 0; width: 100%; }
+      .compare-banner h2 { font-size: 14.5px; line-height: 1.25; }
+      .compare-banner p { font-size: 11px; line-height: 1.4; }
+      .banner-btns { width: 100%; gap: 6px; }
+      .btn-banner { flex: 1 1 130px; justify-content: center; text-align: center; padding: 7px 10px; font-size: 11px; }
+      .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+      .project-card, .card-body, .info-block { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+      .image-showcase { height: auto; aspect-ratio: 16 / 9; min-height: 135px; max-height: 195px; padding: 8px 10px; }
+      .canvas-badge {
+        top: 6px; left: 6px; right: 6px; max-width: fit-content;
+        font-size: 8.5px; padding: 2px 7px; white-space: normal; line-height: 1.25;
+      }
+      .card-body { padding: 11px 12px 13px; }
+      .card-title { font-size: 15.5px; margin-bottom: 8px; flex-wrap: wrap; }
+      .info-block { padding: 8px 10px; margin-bottom: 8px; }
+      .block-header { font-size: 9.5px; margin-bottom: 4px; flex-wrap: wrap; }
+      .block-text, .impact-list li { font-size: 11px; line-height: 1.42; overflow-wrap: anywhere; }
+      .flow-pills { font-size: 9.5px; gap: 4px; margin: 6px 0 8px; }
+      .fp { padding: 2px 6px; white-space: normal; }
+      .spec-line { flex-wrap: wrap; font-size: 10px; margin: 4px 0 10px; overflow-wrap: anywhere; }
+      .btn-launch { padding: 9px 12px; font-size: 11.5px; text-align: center; white-space: normal; }
+      .process-card { padding: 11px 10px; margin-bottom: 12px; }
+      .section-title-row { margin-bottom: 10px; padding-bottom: 8px; gap: 6px; }
+      .section-title-row h2 { font-size: 14px; line-height: 1.25; }
+      .section-title-row span { font-size: 9.5px; padding: 3px 7px; white-space: normal; }
+      .process-steps-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 12px; }
+      .p-step { padding: 9px 10px; min-width: 0; overflow-wrap: anywhere; }
+      .p-step .p-num { font-size: 9px; margin-bottom: 4px; }
+      .p-step h3 { font-size: 11.5px; margin-bottom: 3px; }
+      .p-step p { font-size: 10.5px; line-height: 1.4; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .g-item { min-width: 0; }
+      .g-img-wrap { height: auto; aspect-ratio: 16 / 9; padding: 5px; }
+      .g-cap { padding: 6px; font-size: 10px; overflow-wrap: anywhere; }
+      .g-cap small { font-size: 9px; }
+      footer { padding: 12px 10px; }
+      .footer-content { font-size: 10.5px; gap: 8px; }
+      .author-badge { font-size: 10px; padding: 3px 9px; }
+      .wifi-input-grp { flex-wrap: wrap; }
+      .wifi-input-grp input { min-width: 0; width: 100%; font-size: 10.5px; }
     }
 
-    @media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
-      .container { padding: 10px 12px 16px; }
-      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .image-showcase { aspect-ratio: 16 / 9; max-height: 155px; }
-      .process-steps-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-      .p-step { padding: 8px; }
-      .p-step h3 { font-size: 11.5px; }
-      .p-step p { font-size: 10.5px; }
-      .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 680px) and (max-width: 960px) and (max-height: 540px) {
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .image-showcase { max-height: 145px; }
+      .process-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
   </style>
 </head>
