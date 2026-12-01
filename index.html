@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>HFS VINA — Mô Phỏng Lắp Ráp BRM Công Đoạn UOT (Innovation Team)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0a5bb0;
+      --primary-hover: #08498c;
+      --primary-soft: #eef6ff;
+      --danger: #c4332a;
+      --danger-hover: #a1251e;
+      --danger-soft: #fef2f2;
+      --success: #0d9488;
+      --success-hover: #0f766e;
+      --success-soft: #f0fdf4;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --font-display: "Barlow Condensed", "Noto Sans KR", system-ui, sans-serif;
+      --font-body: "Be Vietnam Pro", "Noto Sans KR", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 40px;
+      width: 100%;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .brand-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .tns-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .tns-badge img {
+      height: 16px;
+      width: auto;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.3vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    h1 span { color: var(--primary); }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 860px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(10, 91, 176, 0.25);
+    }
+
+    .wifi-share-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #0a5bb0;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(10, 91, 176, 0.08);
+    }
+
+    .wifi-share-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .wifi-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+
+    .wifi-modal {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+    }
+
+    .wifi-modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wifi-modal-body {
+      padding: 16px 18px;
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wifi-status-pill {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .wifi-status-pill.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .wifi-link-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wifi-link-row label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .wifi-input-grp {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wifi-input-grp input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .wifi-copy-btn {
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wifi-copy-btn:hover { background: var(--primary-dark); }
+    .wifi-copy-btn.copied { background: #0d9488; }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 0 auto 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (max-width: 820px) {
+      .meta-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .meta-item {
+      border-right: 1px solid var(--border);
+      padding: 2px 10px;
+      text-align: center;
+    }
+
+    .meta-item:last-child { border-right: 0; }
+    @media (max-width: 820px) { .meta-item:nth-child(2n) { border-right: 0; } }
+
+    .meta-item dt {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-item dd {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Comparison Hero CTA Bar */
+    .compare-banner {
+      background: linear-gradient(135deg, #0a5bb0 0%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 26px rgba(10, 91, 176, 0.22);
+    }
+
+    .compare-banner h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .compare-banner p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+    }
+
+    .banner-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-banner.white {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-banner.outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-banner:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Grid cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      margin-bottom: 30px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent, var(--primary));
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-old { --card-accent: var(--danger); }
+    .card-new { --card-accent: var(--success); }
+
+    .image-showcase {
+      width: 100%;
+      height: 270px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 18px;
+    }
+
+    .image-showcase img.main-img {
+      max-width: 58%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.08));
+    }
+
+    .image-showcase img.sub-img {
+      max-width: 40%;
+      height: 86%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.08));
+    }
+
+    .project-card:hover .image-showcase img {
+      transform: scale(1.03);
+    }
+
+    .canvas-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      z-index: 2;
+    }
+
+    .card-old .canvas-badge {
+      background: rgba(254, 242, 242, 0.96);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .card-new .canvas-badge {
+      background: rgba(240, 253, 250, 0.96);
+      color: var(--success-hover);
+      border: 1px solid #99f6e4;
+    }
+
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-block {
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .info-block.problem {
+      background: #fff8f8;
+      border-left: 3.5px solid var(--danger);
+    }
+
+    .info-block.purpose {
+      background: #f8fafc;
+      border-left: 3.5px solid var(--primary);
+    }
+
+    .info-block.impact {
+      background: #f4fbf9;
+      border-left: 3.5px solid var(--success);
+    }
+
+    .block-header {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .problem .block-header { color: var(--danger); }
+    .purpose .block-header { color: var(--primary); }
+    .impact .block-header { color: var(--success-hover); }
+
+    .block-text {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .impact-list li {
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .impact-list li .bullet {
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .card-old .impact-list li .bullet { color: var(--danger); }
+    .card-new .impact-list li .bullet { color: var(--success); }
+
+    .flow-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .fp {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .fp.bad {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .fp.eliminated {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+      text-decoration: line-through;
+    }
+
+    .spec-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 6px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-launch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-old .btn-launch {
+      background: var(--danger);
+      box-shadow: 0 4px 14px rgba(196, 51, 42, 0.25);
+    }
+    .card-old .btn-launch:hover {
+      background: var(--danger-hover);
+      box-shadow: 0 6px 18px rgba(196, 51, 42, 0.35);
+    }
+
+    .card-new .btn-launch {
+      background: var(--success);
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+    }
+    .card-new .btn-launch:hover {
+      background: var(--success-hover);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+    }
+
+    /* Factory Process & Photo Reference Strip */
+    .process-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-row h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title-row span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .process-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .process-steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .process-steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .p-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+    }
+
+    .p-step .p-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .p-step h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .p-step p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .g-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .g-img-wrap {
+      height: 145px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .g-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .g-cap {
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .g-cap small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 24px;
+      background: #ffffff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: var(--primary);
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer-content { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <div class="brand-tag" id="tBrand">HFS VINA · INNOVATION TEAM · BRM UOT SIMULATION PORTAL</div>
+        <div class="tns-badge"><img src="assets/hyosung_tns_logo.gif" alt="HYOSUNG TNS"></div>
+      </div>
+      <h1 id="tH1">CẢI TIẾN JIG LẮP RÁP <span>BRM · CÔNG ĐOẠN UOT</span></h1>
+      <p class="subtitle" id="tSub">
+        Mô phỏng 3D toàn bộ quy trình kiểm tra IQC (Tầng 2) → Thang máy (T2→T1) → Xe AGV (Tầng 1) → Lắp ráp BRM tại công đoạn UOT (Line 1–5), so sánh trực quan Bàn thao tác loại Cũ (90×110×100 cm) và loại Mới tách đôi có Pít tông nâng hạ (2× 45×110×100 cm).
+      </p>
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="vi">🇻🇳 Tiếng Việt</button>
+          <button type="button" class="lang-btn" data-lang="en">🇺🇸 English</button>
+          <button type="button" class="lang-btn" data-lang="ko">🇰🇷 한국어</button>
+        </div>
+        <button type="button" class="wifi-share-btn" id="btnShareWifi" onclick="openShareModal()">📡 Link Local Wi-Fi</button>
+      </div>
+    </header>
+
+    <dl class="meta-strip">
+      <div class="meta-item"><dt id="mLblTitle">Tên đề án</dt><dd id="mValTitle">Cải tiến JIG lắp ráp BRM</dd></div>
+      <div class="meta-item"><dt id="mLblAuthor">Người đề xuất · Bộ phận</dt><dd id="mValAuthor">Nguyễn Hồng Quân · Innovation</dd></div>
+      <div class="meta-item"><dt id="mLblDate">Ngày đề xuất</dt><dd>12/10/2026</dd></div>
+      <div class="meta-item"><dt id="mLblScope">Phạm vi công đoạn</dt><dd id="mValScope">IQC (T2) → Thang máy → AGV → UOT (T1)</dd></div>
+    </dl>
+
+    <section class="compare-banner">
+      <div>
+        <h2 id="cmpTitle">⚖️ Mô Phỏng 3D So Sánh Trực Tiếp: Bàn Thao Tác Cũ vs Mới</h2>
+        <p id="cmpDesc">Xem đồng thời 2 làn công đoạn UOT chạy song song trong không gian 3D: phát hiện nút thắt "Lift JIG" (2 công nhân bê nặng) ở bàn cũ và hiệu quả tách đôi + pít tông nâng hạ (1 công nhân) ở bàn mới.</p>
+      </div>
+      <div class="banner-btns">
+        <a href="simulation.html?mode=compare" class="btn-banner white" id="btnCompare">🚀 Mở So Sánh 3D Song Song</a>
+        <a href="brm_report.html" class="btn-banner outline" id="btnReport">📄 Báo Cáo Kỹ Thuật A4</a>
+      </div>
+    </section>
+
+    <main class="projects-grid">
+      <!-- CARD 1: OLD CART -->
+      <article class="project-card card-old">
+        <div class="image-showcase">
+          <span class="canvas-badge" id="oldBadge">TRƯỚC CẢI TIẾN · BÀN CŨ 90×110×100 CM</span>
+          <img class="main-img" src="assets/cart_old_loaded.png" alt="Xe thao tác cũ đặt 2 bộ BRM">
+          <img class="sub-img" src="assets/uot_assembly_old.png" alt="2 công nhân bê BRM phương pháp cũ">
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="card-title" id="oldTitle"><span>🔴</span> Bàn Thao Tác Loại Cũ (Nguyên Khối)</h2>
+
+            <div class="info-block problem">
+              <div class="block-header" id="oldProbHeader"><span>⚠️</span> VẤN ĐỀ TẠI CÔNG ĐOẠN UOT</div>
+              <p class="block-text" id="oldProbText">
+                Vật liệu BRM đặt trên JIG cũ (khung cố định 90×110×100 cm, không nâng hạ, không tách đôi) khi chuyển xuống đầu Line UOT không đẩy lọt vào từng máy, bắt buộc <b>2 công nhân phải hợp sức bê tay</b> vào Máy 1 cùng <b>1 người cố định Screw (tổng 3 người)</b> — rất nặng và thời gian thao tác (ST) lâu.
+              </p>
+            </div>
+
+            <div class="flow-pills" id="oldFlowPills">
+              <span class="fp">MTS</span><span>→</span>
+              <span class="fp">IQC (T2)</span><span>→</span>
+              <span class="fp">UOT</span><span>→</span>
+              <span class="fp bad">⚠ Lift JIG (3 CN)</span><span>→</span>
+              <span class="fp">Assembly</span>
+            </div>
+
+            <div class="info-block purpose">
+              <div class="block-header" id="oldLimitHeader"><span>📋</span> ĐẶC ĐIỂM &amp; HẠN CHẾ</div>
+              <ul class="impact-list">
+                <li><span class="bullet">•</span><span id="oldLi1"><b>Kích thước nguyên khối:</b> 90 × 110 × 100 cm, chứa 2 bộ BRM cạnh nhau trên 1 khung cố định.</span></li>
+                <li><span class="bullet">•</span><span id="oldLi2"><b>Cần 3 công nhân thao tác:</b> 2 người bê nặng BMU/BMD vào Máy 1 + 1 người đỡ &amp; cố định Screw.</span></li>
+                <li><span class="bullet">•</span><span id="oldLi3"><b>Không chỉnh được cao độ:</b> Tốn sức giữ thăng bằng trên không trong khi người thứ 3 bắt vít.</span></li>
+              </ul>
+            </div>
+
+            <div class="spec-line" id="oldSpec">📐 Quy cách: 90 × 110 × 100 cm · AGV: 110 × 73 × 25 cm · 3 Công nhân (2 bê + 1 Screw)</div>
+          </div>
+
+          <a href="simulation.html?mode=old" class="btn-launch">
+            <span id="oldBtn">🚀 Mở Mô Phỏng 3D (Loại Cũ)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 2: NEW SPLIT LIFT CART -->
+      <article class="project-card card-new">
+        <div class="image-showcase">
+          <span class="canvas-badge" id="newBadge">SAU CẢI TIẾN · TÁCH ĐÔI + PÍT TÔNG NÂNG HẠ</span>
+          <img class="main-img" src="assets/cart_new_split_lift.png" alt="Xe thao tác mới tách đôi có pít tông nâng hạ">
+          <img class="sub-img" src="assets/uot_assembly_new.png" alt="1 công nhân đẩy xe thao tác mới vào máy UOT">
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="card-title" id="newTitle"><span>🟢</span> Bàn Thao Tác Loại Mới (Tách Đôi &amp; Nâng Hạ)</h2>
+
+            <div class="info-block impact">
+              <div class="block-header" id="newImpHeader"><span>⚡</span> CẢI TIẾN &amp; HIỆU QUẢ ĐẠT ĐƯỢC</div>
+              <p class="block-text" id="newImpText">
+                Thiết kế gồm <b>2 xe độc lập (mỗi xe 45×110×100 cm)</b> ghép chặt với nhau qua chốt khóa liên kết để đi thang máy và <b>1 chuyến AGV</b>; tới đầu Line UOT <b>tách đôi JIG</b>, đẩy thẳng từng xe vào Máy 1–3 và dùng <b>hệ thống Pít tông nâng hạ</b> khớp chiều cao lắp ráp — chỉ cần <b>1 công nhân</b>, không cần bê nặng!
+              </p>
+            </div>
+
+            <div class="flow-pills" id="newFlowPills">
+              <span class="fp">MTS</span><span>→</span>
+              <span class="fp">IQC (T2)</span><span>→</span>
+              <span class="fp">UOT</span><span>→</span>
+              <span class="fp eliminated">Lift JIG</span><span>→</span>
+              <span class="fp" style="background:#dcfce7;border-color:#86efac;color:#166534;">Assembly (1 CN)</span>
+            </div>
+
+            <div class="info-block purpose">
+              <div class="block-header" id="newFeatHeader"><span>✨</span> ƯU ĐIỂM KỸ THUẬT</div>
+              <ul class="impact-list">
+                <li><span class="bullet">✓</span><span id="newLi1"><b>Cơ cấu ghép &amp; tách đôi:</b> 2 xe 45 cm ghép thành 90 cm khi AGV vận chuyển, tách đôi gọn nhẹ khi vào Line.</span></li>
+                <li><span class="bullet">✓</span><span id="newLi2"><b>Hệ thống 4 Pít tông nâng hạ:</b> Nâng/hạ chiều cao mặt bàn khớp khít cửa tủ UOT, trượt ngang trực tiếp.</span></li>
+                <li><span class="bullet">✓</span><span id="newLi3"><b>Giảm 50% nhân lực &amp; giảm ST:</b> Từ 2 người bê nặng xuống 1 công nhân đẩy và thao tác nhẹ nhàng.</span></li>
+              </ul>
+            </div>
+
+            <div class="spec-line" id="newSpec">📐 Quy cách: 2 × (45 × 110 × 100 cm) · Pít tông nâng hạ · 1 Công nhân</div>
+          </div>
+
+          <a href="simulation.html?mode=new" class="btn-launch">
+            <span id="newBtn">🚀 Mở Mô Phỏng 3D (Loại Mới)</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <!-- PROCESS & REAL GALLERY SECTION -->
+    <section class="process-card">
+      <div class="section-title-row">
+        <h2 id="procTitle">Sơ Đồ Quy Trình Di Chuyển BRM (IQC Tầng 2 → UOT Tầng 1)</h2>
+        <span id="procTag">5 BƯỚC CHUẨN · LINE 1–5 · MÁY 1–3</span>
+      </div>
+
+      <div class="process-steps-grid">
+        <div class="p-step">
+          <span class="p-num" id="ps1n">BƯỚC 1 · IQC T2</span>
+          <h3 id="ps1t">Kiểm tra &amp; Transfer</h3>
+          <p id="ps1d">1. Ngoại quan &amp; kiểm tra tại bàn test IQC (BRM50-082).<br>2. Transfer BRM từ Jig test lên bàn thao tác (2 bộ/lần).</p>
+        </div>
+        <div class="p-step">
+          <span class="p-num" id="ps2n">BƯỚC 2 · T2 → T1</span>
+          <h3 id="ps2t">Thang máy xuống Tầng 1</h3>
+          <p id="ps2d">Đẩy bàn thao tác đã chất BRM từ khu vực IQC Tầng 2 vào thang máy và di chuyển xuống Tầng 1.</p>
+        </div>
+        <div class="p-step">
+          <span class="p-num" id="ps3n">BƯỚC 3 · AGV T1</span>
+          <h3 id="ps3t">Xe AGV vận chuyển</h3>
+          <p id="ps3d">Xe AGV (110×73×25 cm) vào thang máy đón bàn thao tác, tự hành di chuyển ra công đoạn UOT (Line 1–5).</p>
+        </div>
+        <div class="p-step">
+          <span class="p-num" id="ps4n">BƯỚC 4 · ĐẦU LINE</span>
+          <h3 id="ps4t">Vào Line lắp ráp</h3>
+          <p id="ps4d">Loại cũ: Dừng đầu line, 2 CN bê vào máy.<br>Loại mới: 1 CN mở chốt tách đôi xe và đẩy thẳng vào Máy 1–3.</p>
+        </div>
+        <div class="p-step">
+          <span class="p-num" id="ps5n">BƯỚC 5 · UOT ASSEMBLY</span>
+          <h3 id="ps5t">Tiến hành lắp ráp</h3>
+          <p id="ps5d">Loại cũ: 2 CN bê giữ nặng đưa vào tủ máy.<br>Loại mới: Chỉnh Pít tông nâng hạ khớp cao độ &amp; đẩy trượt vào máy.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="g-item">
+          <div class="g-img-wrap"><img src="assets/iqc_inspect_bench.png" alt="Khu vực kiểm tra IQC"></div>
+          <div class="g-cap" id="g1c">Khu vực kiểm tra IQC (T2)<small>Bàn test BRM50-082</small></div>
+        </div>
+        <div class="g-item">
+          <div class="g-img-wrap"><img src="assets/cart_old_empty.png" alt="Xe thao tác cũ trống"></div>
+          <div class="g-cap" id="g2c">Xe thao tác cũ (Trống)<small>90 × 110 × 100 cm</small></div>
+        </div>
+        <div class="g-item">
+          <div class="g-img-wrap"><img src="assets/agv_empty.png" alt="Xe AGV"></div>
+          <div class="g-cap" id="g3c">Xe tự hành AGV (T1)<small>110 × 73 × 25 cm</small></div>
+        </div>
+        <div class="g-item">
+          <div class="g-img-wrap"><img src="assets/uot_line_real.jpg" alt="Khu vực UOT Line Máy 1-2-3"></div>
+          <div class="g-cap" id="g4c">Khu vực lắp ráp UOT<small>Máy 1 · Máy 2 · Máy 3</small></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Local Wi-Fi Share Links -->
+  <div id="shareModal" class="wifi-modal-bg" onclick="if(event.target===this)closeShareModal()">
+    <div class="wifi-modal">
+      <div class="wifi-modal-head">
+        <b id="mShareTitle" style="color:#0a5bb0;font-size:15px;">📡 Chia sẻ qua Local Wi-Fi / LAN</b>
+        <button type="button" onclick="closeShareModal()" style="background:none;border:0;font-size:18px;cursor:pointer;color:#64748b;">✕</button>
+      </div>
+      <div class="wifi-modal-body">
+        <div id="mShareStatus" class="wifi-status-pill">Đang lấy địa chỉ Local Wi-Fi...</div>
+        <div class="wifi-link-row">
+          <label id="mShareHubLbl">1. Mô phỏng Loại Xe Mới (Mặc định test — khuyên gửi)</label>
+          <div class="wifi-input-grp"><input id="inpShareHub" readonly><button type="button" class="wifi-copy-btn" onclick="copyShareUrl('inpShareHub', this)">Copy</button></div>
+        </div>
+        <div class="wifi-link-row">
+          <label id="mShareCmpLbl">2. So sánh 3D Cũ vs Mới</label>
+          <div class="wifi-input-grp"><input id="inpShareCmp" readonly><button type="button" class="wifi-copy-btn" onclick="copyShareUrl('inpShareCmp', this)">Copy</button></div>
+        </div>
+        <div class="wifi-link-row">
+          <label id="mSharePortalLbl">3. Trang tổng (Portal Hub)</label>
+          <div class="wifi-input-grp"><input id="inpSharePortal" readonly><button type="button" class="wifi-copy-btn" onclick="copyShareUrl('inpSharePortal', this)">Copy</button></div>
+        </div>
+        <div class="wifi-link-row">
+          <label id="mShareRepLbl">4. Báo cáo kỹ thuật A4</label>
+          <div class="wifi-input-grp"><input id="inpShareRep" readonly><button type="button" class="wifi-copy-btn" onclick="copyShareUrl('inpShareRep', this)">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div>© 2026 HFS VINA · Innovation Team · BRM UOT Assembly Simulation</div>
+      <div class="author-badge">Đề xuất: Nguyễn Hồng Quân · 12/10/2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      vi: {
+        brand: 'HFS VINA · INNOVATION TEAM · BRM UOT SIMULATION PORTAL',
+        h1: 'CẢI TIẾN JIG LẮP RÁP <span>BRM · CÔNG ĐOẠN UOT</span>',
+        sub: 'Mô phỏng 3D toàn bộ quy trình kiểm tra IQC (Tầng 2) → Thang máy (T2→T1) → Xe AGV (Tầng 1) → Lắp ráp BRM tại công đoạn UOT (Line 1–5), so sánh trực quan Bàn thao tác loại Cũ (90×110×100 cm) và loại Mới tách đôi có Pít tông nâng hạ (2× 45×110×100 cm).',
+        mLblTitle: 'Tên đề án', mValTitle: 'Cải tiến JIG lắp ráp BRM',
+        mLblAuthor: 'Người đề xuất · Bộ phận', mValAuthor: 'Nguyễn Hồng Quân · Innovation',
+        mLblDate: 'Ngày đề xuất', mLblScope: 'Phạm vi công đoạn', mValScope: 'IQC (T2) → Thang máy → AGV → UOT (T1)',
+        cmpTitle: '⚖️ Mô Phỏng 3D So Sánh Trực Tiếp: Bàn Thao Tác Cũ vs Mới',
+        cmpDesc: 'Xem đồng thời 2 làn công đoạn UOT chạy song song trong không gian 3D: phát hiện nút thắt "Lift JIG" (2 công nhân bê nặng) ở bàn cũ và hiệu quả tách đôi + pít tông nâng hạ (1 công nhân) ở bàn mới.',
+        btnCompare: '🚀 Mở So Sánh 3D Song Song', btnReport: '📄 Báo Cáo Kỹ Thuật A4',
+        btnShareWifi: '📡 Link Local Wi-Fi', mShareTitle: '📡 Chia sẻ qua Local Wi-Fi / LAN',
+        mShareHubLbl: '1. Mô phỏng Loại Xe Mới (Mặc định test — khuyên gửi)', mShareCmpLbl: '2. So sánh 3D Cũ vs Mới', mSharePortalLbl: '3. Trang tổng (Portal Hub)', mShareRepLbl: '4. Báo cáo kỹ thuật A4',
+        mShareCopy: 'Copy', mShareCopied: '✓ Đã copy',
+        oldBadge: 'TRƯỚC CẢI TIẾN · BÀN CŨ 90×110×100 CM',
+        oldTitle: '<span>🔴</span> Bàn Thao Tác Loại Cũ (Nguyên Khối)',
+        oldProbHeader: '<span>⚠️</span> VẤN ĐỀ TẠI CÔNG ĐOẠN UOT',
+        oldProbText: 'Vật liệu BRM đặt trên JIG cũ (khung cố định 90×110×100 cm, không nâng hạ, không tách đôi) khi chuyển xuống đầu Line UOT không đẩy lọt vào từng máy, bắt buộc <b>2 công nhân phải hợp sức bê tay</b> vào Máy 1 cùng <b>1 người cố định Screw (tổng 3 người)</b> — rất nặng và thời gian thao tác (ST) lâu.',
+        oldLimitHeader: '<span>📋</span> ĐẶC ĐIỂM & HẠN CHẾ',
+        oldLi1: '<b>Kích thước nguyên khối:</b> 90 × 110 × 100 cm, chứa 2 bộ BRM cạnh nhau trên 1 khung cố định.',
+        oldLi2: '<b>Cần 3 công nhân thao tác:</b> 2 người bê nặng BMU/BMD vào Máy 1 + 1 người đỡ & cố định Screw.',
+        oldLi3: '<b>Không chỉnh được cao độ:</b> Tốn sức giữ thăng bằng trên không trong khi người thứ 3 bắt vít.',
+        oldSpec: '📐 Quy cách: 90 × 110 × 100 cm · AGV: 110 × 73 × 25 cm · 3 Công nhân (2 bê + 1 Screw)',
+        oldBtn: '🚀 Mở Mô Phỏng 3D (Loại Cũ)',
+        newBadge: 'SAU CẢI TIẾN · TÁCH ĐÔI + PÍT TÔNG NÂNG HẠ',
+        newTitle: '<span>🟢</span> Bàn Thao Tác Loại Mới (Tách Đôi & Nâng Hạ)',
+        newImpHeader: '<span>⚡</span> CẢI TIẾN & HIỆU QUẢ ĐẠT ĐƯỢC',
+        newImpText: 'Thiết kế gồm <b>2 xe độc lập (mỗi xe 45×110×100 cm)</b> ghép chặt với nhau qua chốt khóa liên kết để đi thang máy và <b>1 chuyến AGV</b>; tới đầu Line UOT <b>tách đôi JIG</b>, đẩy thẳng từng xe vào Máy 1–3 và dùng <b>hệ thống Pít tông nâng hạ</b> khớp chiều cao lắp ráp — chỉ cần <b>1 công nhân</b>, không cần bê nặng!',
+        newFeatHeader: '<span>✨</span> ƯU ĐIỂM KỸ THUẬT',
+        newLi1: '<b>Cơ cấu ghép & tách đôi:</b> 2 xe 45 cm ghép thành 90 cm khi AGV vận chuyển, tách đôi gọn nhẹ khi vào Line.',
+        newLi2: '<b>Hệ thống 4 Pít tông nâng hạ:</b> Nâng/hạ chiều cao mặt bàn khớp khít cửa tủ UOT, trượt ngang trực tiếp.',
+        newLi3: '<b>Giảm 50% nhân lực & giảm ST:</b> Từ 2 người bê nặng xuống 1 công nhân đẩy và thao tác nhẹ nhàng.',
+        newSpec: '📐 Quy cách: 2 × (45 × 110 × 100 cm) · Pít tông nâng hạ · 1 Công nhân',
+        newBtn: '🚀 Mở Mô Phỏng 3D (Loại Mới)',
+        procTitle: 'Sơ Đồ Quy Trình Di Chuyển BRM (IQC Tầng 2 → UOT Tầng 1)',
+        procTag: '5 BƯỚC CHUẨN · LINE 1–5 · MÁY 1–3',
+        ps1n: 'BƯỚC 1 · IQC T2', ps1t: 'Kiểm tra & Transfer', ps1d: '1. Ngoại quan & kiểm tra tại bàn test IQC (BRM50-082).<br>2. Transfer BRM từ Jig test lên bàn thao tác (2 bộ/lần).',
+        ps2n: 'BƯỚC 2 · T2 → T1', ps2t: 'Thang máy xuống Tầng 1', ps2d: 'Đẩy bàn thao tác đã chất BRM từ khu vực IQC Tầng 2 vào thang máy và di chuyển xuống Tầng 1.',
+        ps3n: 'BƯỚC 3 · AGV T1', ps3t: 'Xe AGV vận chuyển', ps3d: 'Xe AGV (110×73×25 cm) vào thang máy đón bàn thao tác, tự hành di chuyển ra công đoạn UOT (Line 1–5).',
+        ps4n: 'BƯỚC 4 · ĐẦU LINE', ps4t: 'Vào Line lắp ráp', ps4d: 'Loại cũ: Dừng đầu line, 2 CN bê vào máy.<br>Loại mới: 1 CN mở chốt tách đôi xe và đẩy thẳng vào Máy 1–3.',
+        ps5n: 'BƯỚC 5 · UOT ASSEMBLY', ps5t: 'Tiến hành lắp ráp', ps5d: 'Loại cũ: 2 CN bê giữ nặng đưa vào tủ máy.<br>Loại mới: Chỉnh Pít tông nâng hạ khớp cao độ & đẩy trượt vào máy.',
+        g1c: 'Khu vực kiểm tra IQC (T2)<small>Bàn test BRM50-082</small>',
+        g2c: 'Xe thao tác cũ (Trống)<small>90 × 110 × 100 cm</small>',
+        g3c: 'Xe tự hành AGV (T1)<small>110 × 73 × 25 cm</small>',
+        g4c: 'Khu vực lắp ráp UOT<small>Máy 1 · Máy 2 · Máy 3</small>'
+      },
+      en: {
+        brand: 'HFS VINA · INNOVATION TEAM · BRM UOT SIMULATION PORTAL',
+        h1: 'BRM ASSEMBLY JIG IMPROVEMENT · <span>UOT STAGE</span>',
+        sub: 'Full 3D process simulation from IQC Inspection (Floor 2) → Elevator (F2→F1) → AGV Transport (Floor 1) → UOT Assembly Lines (Lines 1–5), comparing the Old Single-Frame Cart (90×110×100 cm) vs. the New Split-Type Lift-Piston Cart (2× 45×110×100 cm).',
+        mLblTitle: 'Proposal Title', mValTitle: 'BRM Assembly JIG Improvement',
+        mLblAuthor: 'Proposer · Dept', mValAuthor: 'Nguyễn Hồng Quân · Innovation',
+        mLblDate: 'Proposal Date', mLblScope: 'Process Scope', mValScope: 'IQC (F2) → Elevator → AGV → UOT (F1)',
+        cmpTitle: '⚖️ Side-by-Side 3D Comparison: Old Cart vs. New Split Lift Cart',
+        cmpDesc: 'Watch both UOT lanes run simultaneously in 3D: see the manual "Lift JIG" bottleneck (2 operators heavy lifting) on the old cart versus the split-cart + lift-piston workflow (1 operator) on the new cart.',
+        btnCompare: '🚀 Launch Side-by-Side 3D Compare', btnReport: '📄 A4 Engineering Report',
+        btnShareWifi: '📡 Local Wi-Fi Link', mShareTitle: '📡 Share via Local Wi-Fi / LAN',
+        mShareHubLbl: '1. 3D Simulation (New Cart — Recommended)', mShareCmpLbl: '2. Direct 3D Compare (Old vs New)', mSharePortalLbl: '3. Main Portal Hub', mShareRepLbl: '4. A4 Engineering Report',
+        mShareCopy: 'Copy', mShareCopied: '✓ Copied',
+        oldBadge: 'BEFORE · OLD FIXED CART 90×110×100 CM',
+        oldTitle: '<span>🔴</span> Old Workstation Cart (Fixed Frame)',
+        oldProbHeader: '<span>⚠️</span> UOT ASSEMBLY BOTTLENECK',
+        oldProbText: 'When BRM modules arrive at the UOT line on the old fixed cart (90×110×100 cm, non-splittable, no height lift), the cart stops at the line entrance and requires <b>3 operators (2 heavy-lifting + 1 screw fastening)</b> to install BRM into Machine 1 — high strain and long Standard Time (ST).',
+        oldLimitHeader: '<span>📋</span> CHARACTERISTICS & ISSUES',
+        oldLi1: '<b>Wide fixed frame:</b> 90 × 110 × 100 cm holding 2 BRM sets side-by-side on one rigid cart.',
+        oldLi2: '<b>Requires 3 operators:</b> 2 carry heavy BRM from line head to Machine 1 + 1 fastens screws.',
+        oldLi3: '<b>No height adjustment:</b> Workers hold heavy weight mid-air while 3rd operator screws.',
+        oldSpec: '📐 Spec: 90 × 110 × 100 cm · AGV: 110 × 73 × 25 cm · 3 Operators (2 lift + 1 screw)',
+        oldBtn: '🚀 Launch 3D Simulation (Old Cart)',
+        newBadge: 'AFTER · SPLIT CART + LIFT PISTON SYSTEM',
+        newTitle: '<span>🟢</span> New Workstation Cart (Split & Lift Piston)',
+        newImpHeader: '<span>⚡</span> IMPROVEMENT & IMPACT',
+        newImpText: 'Designed as <b>2 independent narrow carts (45×110×100 cm each)</b> coupled by locking latches for elevator & <b>single AGV transport</b>; at the UOT line entrance, <b>1 operator uncouples</b> the carts, rolls straight to Machines 1–3, and uses the <b>Lift Piston System</b> to match cabinet height — zero heavy lifting!',
+        newFeatHeader: '<span>✨</span> TECHNICAL ADVANTAGES',
+        newLi1: '<b>Couple & Split Mechanism:</b> Coupled (90 cm) for AGV transit; splits into 2× 45 cm carts inside UOT lines.',
+        newLi2: '<b>4-Corner Lift Piston System:</b> Smoothly adjusts deck height to align with UOT cabinets for direct slide-in.',
+        newLi3: '<b>50% Labor Reduction & Lower ST:</b> Eliminates Lift JIG; only 1 operator needed effortlessly.',
+        newSpec: '📐 Spec: 2 × (45 × 110 × 100 cm) · Lift Pistons · 1 Operator',
+        newBtn: '🚀 Launch 3D Simulation (New Cart)',
+        procTitle: 'BRM Process Flow Diagram (F2 IQC → F1 UOT Assembly)',
+        procTag: '5 STANDARD STEPS · LINES 1–5 · MACHINES 1–3',
+        ps1n: 'STEP 1 · F2 IQC', ps1t: 'Inspection & Transfer', ps1d: '1. Visual check & functional test at IQC bench (BRM50-082).<br>2. Transfer 2 BRM sets from test jig onto cart.',
+        ps2n: 'STEP 2 · F2 → F1', ps2t: 'Elevator Descent', ps2d: 'Push loaded cart from F2 IQC into the industrial elevator and move down to Floor 1.',
+        ps3n: 'STEP 3 · F1 AGV', ps3t: 'AGV Autonomous Transit', ps3d: 'Low-profile AGV (110×73×25 cm) enters elevator at F1, docks under cart, and transports it to UOT lines.',
+        ps4n: 'STEP 4 · LINE ENTRY', ps4t: 'Move Into UOT Line', ps4d: 'Old: Cart stops at head; 2 workers carry BRM.<br>New: 1 worker splits cart & pushes right up to Machine 1–3.',
+        ps5n: 'STEP 5 · UOT ASSEMBLY', ps5t: 'Cabinet Installation', ps5d: 'Old: 2 workers lift & align into cabinet.<br>New: Adjust lift pistons to cabinet height & slide straight in.',
+        g1c: 'F2 IQC Inspection Area<small>Test Jig BRM50-082</small>',
+        g2c: 'Old Cart (Empty)<small>90 × 110 × 100 cm</small>',
+        g3c: 'AGV Carrier (F1)<small>110 × 73 × 25 cm</small>',
+        g4c: 'UOT Assembly Line<small>Machine 1 · 2 · 3</small>'
+      },
+      ko: {
+        brand: 'HFS VINA · INNOVATION TEAM · BRM UOT 시뮬레이션 포털',
+        h1: '<span>BRM 조립 JIG 개선</span> · UOT 공정 3D 시뮬레이션',
+        sub: '2층 IQC 수입검사 → 엘리베이터(2F→1F) → 1층 AGV 무인운반 → UOT 조립라인(Line 1~5) 전 과정을 3D로 구현하여, 기존 일체형 대차(90×110×100 cm)와 신규 분리·승강형 대차(2× 45×110×100 cm)의 작업 효율을 비교합니다.',
+        mLblTitle: '제안 과제명', mValTitle: 'BRM 조립 JIG 개선',
+        mLblAuthor: '제안자 · 부서', mValAuthor: 'Nguyễn Hồng Quân · Innovation',
+        mLblDate: '제안 일자', mLblScope: '적용 공정', mValScope: 'IQC (2층) → 엘리베이터 → AGV → UOT (1층)',
+        cmpTitle: '⚖️ 기존 JIG vs 개선 JIG 실시간 3D 나란히 비교',
+        cmpDesc: '두 가지 방식의 UOT 조립 라인을 3D 공간에서 동시에 실행하여, 기존 JIG의 중량물 수작업 운반(2인 Lift JIG) 병목과 개선 JIG의 분리·피승강(1인 작업) 효과를 즉각 비교할 수 있습니다.',
+        btnCompare: '🚀 3D 동시 비교 시뮬레이션 열기', btnReport: '📄 A4 기술 보고서',
+        btnShareWifi: '📡 사내 Wi-Fi 링크', mShareTitle: '📡 사내 Wi-Fi / LAN 공유 링크',
+        mShareHubLbl: '1. 3D 시뮬레이션 (개선 대차 — 추천)', mShareCmpLbl: '2. 3D 동시 비교 바로가기', mSharePortalLbl: '3. 메인 포털 허브', mShareRepLbl: '4. A4 기술 보고서',
+        mShareCopy: '복사', mShareCopied: '✓ 복사됨',
+        oldBadge: '개선 전 · 기존 일체형 JIG 90×110×100 CM',
+        oldTitle: '<span>🔴</span> 기존 작업 대차 (일체형 고정 JIG)',
+        oldProbHeader: '<span>⚠️</span> UOT 공정 문제점',
+        oldProbText: '기존 JIG(90×110×100 cm 고정형)로 BRM 자재를 UOT 공정으로 운반할 때, 라인 내부 진입 및 높이 맞춤이 불가하여 <b>총 3명의 작업자(2명 중량물 운반 + 1명 Screw 고정)</b>가 1호기에 조립해야 하므로 매우 무겁고 작업 시간(ST)이 오래 소요됩니다.',
+        oldLimitHeader: '<span>📋</span> 구조 및 한계점',
+        oldLi1: '<b>일체형 프레임:</b> 90 × 110 × 100 cm 단일 대차에 BRM 2세트 병렬 적재.',
+        oldLi2: '<b>작업자 3명 필수:</b> 2명이 무거운 BMU를 들고 1호기로 이동 + 1명이 Screw 고정 작업.',
+        oldLi3: '<b>높이 조절 기능 없음:</b> 나사 체결 중 2명이 공중에서 중량물을 계속 지지해야 함.',
+        oldSpec: '📐 규격: 90 × 110 × 100 cm · AGV: 110 × 73 × 25 cm · 작업자 3명 (2운반+1체결)',
+        oldBtn: '🚀 3D 시뮬레이션 열기 (기존 JIG)',
+        newBadge: '개선 후 · 분리형 + 피스톤 승강 JIG',
+        newTitle: '<span>🟢</span> 신규 작업 대차 (분리 결합 & 승강 피스톤)',
+        newImpHeader: '<span>⚡</span> 개선 내용 및 기대 효과',
+        newImpText: '<b>독립 대차 2대(각 45×110×100 cm)</b>를 체결 래치로 결합하여 엘리베이터 및 <b>AGV 1회 운반</b>을 유지하고, UOT 라인 선두에서 <b>JIG를 분리</b>하여 <b>작업자 1명</b>이 기계 앞까지 밀어 넣은 뒤 <b>승강 피스톤</b>으로 높이를 맞춰 슬라이드 조립합니다.',
+        newFeatHeader: '<span>✨</span> 핵심 기술 장점',
+        newLi1: '<b>결합·분리 구조:</b> AGV 이송 시 90 cm 결합, 라인 투입 시 45 cm 2대로 간편 분리.',
+        newLi2: '<b>4코너 승강 피스톤:</b> 캐비닛 슬롯 높이에 맞춰 테이블 승강 조절, 무중량 슬라이드 조립.',
+        newLi3: '<b>인력 50% 절감 & ST 단축:</b> 2인 중량물 운반(Lift JIG) 제거, 1인 작업 실현.',
+        newSpec: '📐 규격: 2 × (45 × 110 × 100 cm) · 승강 피스톤 · 작업자 1명',
+        newBtn: '🚀 3D 시뮬레이션 열기 (개선 JIG)',
+        procTitle: 'BRM 공정 이동 프로세스 (2층 IQC → 1층 UOT 조립)',
+        procTag: '표준 5단계 · LINE 1~5 · 설비 1~3호기',
+        ps1n: '1단계 · 2층 IQC', ps1t: '수입검사 & 이적', ps1d: '1. IQC 테스트 지그(BRM50-082) 외관 및 기능 검사.<br>2. 검사 완료된 BRM 2세트를 작업 대차로 이적.',
+        ps2n: '2단계 · 2F → 1F', ps2t: '엘리베이터 하강', ps2d: '2층 IQC에서 BRM이 적재된 대차를 엘리베이터로 밀어 넣고 1층으로 이동.',
+        ps3n: '3단계 · 1층 AGV', ps3t: 'AGV 무인 이송', ps3d: '저상형 AGV(110×73×25 cm)가 1층 엘리베이터로 진입해 대차를 인계받아 UOT 라인으로 이송.',
+        ps4n: '4단계 · 라인 투입', ps4t: '조립 라인 진입', ps4d: '기존: 선두 정차 후 2인이 들어 운반.<br>개선: 1인이 래치 해제 후 대차를 분리해 설비 앞까지 이동.',
+        ps5n: '5단계 · UOT 조립', ps5t: 'BRM 캐비닛 조립', ps5d: '기존: 2인이 무겁게 들어올려 삽입.<br>개선: 승강 피스톤으로 높이 맞춤 후 가볍게 밀어 조립 완료.',
+        g1c: '2층 IQC 검사 구역<small>테스트 지그 BRM50-082</small>',
+        g2c: '기존 작업 대차 (공차)<small>90 × 110 × 100 cm</small>',
+        g3c: 'AGV 무인운반차 (1층)<small>110 × 73 × 25 cm</small>',
+        g4c: '1층 UOT 조립 구역<small>설비 1호기 · 2호기 · 3호기</small>'
+      }
+    };
+
+    const htmlIds = [
+      ['tBrand','brand','text'],['tH1','h1','html'],['tSub','sub','text'],
+      ['mLblTitle','mLblTitle','text'],['mValTitle','mValTitle','text'],
+      ['mLblAuthor','mLblAuthor','text'],['mValAuthor','mValAuthor','text'],
+      ['mLblDate','mLblDate','text'],['mLblScope','mLblScope','text'],['mValScope','mValScope','text'],
+      ['cmpTitle','cmpTitle','text'],['cmpDesc','cmpDesc','text'],
+      ['btnCompare','btnCompare','text'],['btnReport','btnReport','text'],
+      ['btnShareWifi','btnShareWifi','text'],['mShareTitle','mShareTitle','text'],
+      ['mShareHubLbl','mShareHubLbl','text'],['mShareCmpLbl','mShareCmpLbl','text'],['mSharePortalLbl','mSharePortalLbl','text'],['mShareRepLbl','mShareRepLbl','text'],
+      ['oldBadge','oldBadge','text'],['oldTitle','oldTitle','html'],
+      ['oldProbHeader','oldProbHeader','html'],['oldProbText','oldProbText','html'],
+      ['oldLimitHeader','oldLimitHeader','html'],
+      ['oldLi1','oldLi1','html'],['oldLi2','oldLi2','html'],['oldLi3','oldLi3','html'],
+      ['oldSpec','oldSpec','text'],['oldBtn','oldBtn','text'],
+      ['newBadge','newBadge','text'],['newTitle','newTitle','html'],
+      ['newImpHeader','newImpHeader','html'],['newImpText','newImpText','html'],
+      ['newFeatHeader','newFeatHeader','html'],
+      ['newLi1','newLi1','html'],['newLi2','newLi2','html'],['newLi3','newLi3','html'],
+      ['newSpec','newSpec','text'],['newBtn','newBtn','text'],
+      ['procTitle','procTitle','text'],['procTag','procTag','text'],
+      ['ps1n','ps1n','text'],['ps1t','ps1t','text'],['ps1d','ps1d','html'],
+      ['ps2n','ps2n','text'],['ps2t','ps2t','text'],['ps2d','ps2d','html'],
+      ['ps3n','ps3n','text'],['ps3t','ps3t','text'],['ps3d','ps3d','html'],
+      ['ps4n','ps4n','text'],['ps4t','ps4t','text'],['ps4d','ps4d','html'],
+      ['ps5n','ps5n','text'],['ps5t','ps5t','text'],['ps5d','ps5d','html'],
+      ['g1c','g1c','html'],['g2c','g2c','html'],['g3c','g3c','html'],['g4c','g4c','html']
+    ];
+
+    function setLang(lang) {
+      const t = I18N[lang] || I18N.vi;
+      document.documentElement.lang = lang;
+      htmlIds.forEach(([id, key, mode]) => {
+        const el = document.getElementById(id);
+        if (!el || !t[key]) return;
+        if (mode === 'html') el.innerHTML = t[key];
+        else el.textContent = t[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      try { localStorage.setItem('brm_uot_lang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    const saved = (function () { try { return localStorage.getItem('brm_uot_lang') || 'vi'; } catch (e) { return 'vi'; } })();
+    setLang(saved);
+
+    function currentLangCode() { return document.documentElement.lang || 'vi'; }
+
+    function setShareUrls(base) {
+      document.getElementById('inpShareHub').value = `${base}/simulation.html?mode=new`;
+      document.getElementById('inpShareCmp').value = `${base}/simulation.html?mode=compare`;
+      document.getElementById('inpSharePortal').value = `${base}/index.html`;
+      document.getElementById('inpShareRep').value = `${base}/brm_report.html`;
+    }
+
+    window.openShareModal = async function () {
+      const modal = document.getElementById('shareModal');
+      const pill = document.getElementById('mShareStatus');
+      const lang = currentLangCode();
+      const copyTxt = (I18N[lang] && I18N[lang].mShareCopy) || 'Copy';
+      modal.querySelectorAll('.wifi-copy-btn').forEach(b => { b.textContent = copyTxt; b.classList.remove('copied'); });
+      modal.style.display = 'flex';
+      if (location.protocol === 'file:') {
+        pill.className = 'wifi-status-pill warn';
+        pill.innerHTML = '⚠️ Bạn đang mở file trực tiếp (<code>file://</code>). Để gửi link cho máy/điện thoại khác cùng Wi-Fi, hãy nhấp đúp chạy <b>Run_Simulation.bat</b>!';
+        setShareUrls('http://<IP-WiFi-Cua-May>:8080');
+        return;
+      }
+      const siteBase = new URL('.', location.href).href.replace(/\/+$/, '');
+      if (location.protocol === 'http:' && !/\.github\.io$/i.test(location.hostname)) {
+        try {
+          const res = await fetch('/api/lan-info', { cache: 'no-store' });
+          if (res.ok) {
+            const info = await res.json();
+            const base = `http://${info.wifiIp}:${info.port}`;
+            setShareUrls(base);
+            const fwNote = info.firewallOk
+              ? '<span style="color:#0d9488">✓ Cổng TCP ' + info.port + ' đã mở trên Firewall.</span>'
+              : '<span style="color:#b45309">⚠ Nếu máy khác cùng Wi-Fi bị timeout, hãy chạy <b>Mo_Tuong_Lua_WiFi_' + info.port + '.bat</b> (quyền Admin).</span>';
+            pill.className = info.firewallOk ? 'wifi-status-pill' : 'wifi-status-pill warn';
+            pill.innerHTML = `📶 <b>Wi-Fi:</b> ${info.wifiSsid || 'LAN'} · <b>IP:</b> <code>${info.wifiIp}:${info.port}</code> · ${fwNote}`;
+            return;
+          }
+        } catch (e) {}
+      }
+      pill.className = 'wifi-status-pill';
+      pill.innerHTML = `🔗 Link hiện tại: <code>${siteBase}</code>`;
+      setShareUrls(siteBase);
+    };
+
+    window.closeShareModal = function () { document.getElementById('shareModal').style.display = 'none'; };
+
+    window.copyShareUrl = function (inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const val = inp.value;
+      const done = () => {
+        const lang = currentLangCode();
+        btn.textContent = (I18N[lang] && I18N[lang].mShareCopied) || '✓ Copied';
+        btn.classList.add('copied');
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val).then(done).catch(() => { inp.select(); document.execCommand('copy'); done(); });
+      } else {
+        inp.focus(); inp.select(); inp.setSelectionRange(0, val.length);
+        try { document.execCommand('copy'); } catch (e) {}
+        done();
+      }
+    };
+  </script>
+</body>
+</html>

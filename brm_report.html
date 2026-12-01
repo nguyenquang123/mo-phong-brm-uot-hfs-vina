@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HFS VINA — Báo Cáo Đề Án Cải Tiến JIG Lắp Ráp BRM (Công Đoạn UOT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+:root {
+  --accent: #0a5bb0;
+  --danger: #c4332a;
+  --success: #0d9488;
+  --bg-page: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-line: #cbd5e1;
+  --f-body: "Be Vietnam Pro", "Noto Sans KR", system-ui, sans-serif;
+  --f-display: "Barlow Condensed", "Noto Sans KR", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--f-body);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.action-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+.action-left, .action-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+.btn-back { background: #334155; color: #f8fafc; }
+.btn-back:hover { background: #475569; }
+.btn-print { background: #0284c7; color: #fff; }
+.btn-print:hover { background: #0369a1; }
+.lang-btn {
+  background: rgba(255,255,255,0.12);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.lang-btn.active { background: #0a5bb0; color: #fff; border-color: #38bdf8; font-weight: 700; }
+
+.paper-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 16px auto 30px;
+  background: #ffffff;
+  padding: 10mm 12mm;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2.5px solid var(--accent);
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+.brand-title { font-family: var(--f-display); font-size: 15.5pt; font-weight: 700; color: var(--accent); }
+.brand-sub { font-size: 8.2pt; font-weight: 600; color: #475569; margin-top: 2px; }
+.meta-table { font-size: 8.2pt; border-collapse: collapse; }
+.meta-table th { text-align: left; padding: 1px 6px; color: #64748b; font-weight: 600; }
+.meta-table td { padding: 1px 6px; font-weight: 700; color: #0f172a; }
+
+.report-title-block { margin-bottom: 8px; }
+.report-title { font-family: var(--f-display); font-size: 13.5pt; font-weight: 700; text-transform: uppercase; color: #0f172a; }
+.report-desc { font-size: 8.4pt; color: #334155; }
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ba-box {
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.ba-head {
+  padding: 4px 8px;
+  font-size: 8.8pt;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+.ba-head.old { background: var(--danger); }
+.ba-head.new { background: var(--success); }
+.ba-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.ba-imgs img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+}
+.ba-text { padding: 6px 8px; font-size: 8pt; line-height: 1.4; color: #1e293b; }
+
+.section-block { margin-bottom: 7px; }
+.section-block h3 {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+}
+.spec-table th, .spec-table td {
+  border: 1px solid #cbd5e1;
+  padding: 3.5px 6px;
+  text-align: left;
+}
+.spec-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+.spec-table .bad { color: var(--danger); font-weight: 700; }
+.spec-table .good { color: var(--success); font-weight: 700; }
+
+.proc-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  font-size: 7.7pt;
+}
+.proc-cell {
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px;
+  background: #f8fafc;
+}
+.proc-cell b { display: block; color: var(--accent); margin-bottom: 2px; font-size: 7.8pt; }
+
+.report-footer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1.5px solid #cbd5e1;
+}
+.sign-box { text-align: center; font-size: 8pt; }
+.sign-box span { display: block; color: #64748b; }
+.sign-box b { display: block; font-size: 9.5pt; color: #0f172a; margin: 2px 0; }
+.sign-box small { display: block; color: #64748b; font-size: 7.3pt; }
+
+@media print {
+  @page { size: A4 portrait; margin: 7mm 9mm; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .action-bar { display: none !important; }
+  .paper-sheet {
+    width: 100% !important; min-height: 0 !important; margin: 0 !important;
+    padding: 0 !important; box-shadow: none !important;
+  }
+  img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<nav class="action-bar">
+  <div class="action-left">
+    <a href="simulation.html" class="action-btn btn-back">← <span id="tBack">Quay lại Mô phỏng 3D</span></a>
+    <a href="index.html" class="action-btn btn-back">🏛️ <span id="tHub">Cổng Tổng</span></a>
+    <button type="button" class="action-btn btn-print" onclick="window.print()">🖨️ <span id="tPrint">In Báo Cáo / Lưu PDF</span></button>
+  </div>
+  <div class="action-right">
+    <span style="font-size:12px;color:#94a3b8;" id="tTip">💡 Chọn "Lưu dưới dạng PDF" (Save as PDF) khi in</span>
+    <div style="display:flex;gap:4px;">
+      <button type="button" class="lang-btn active" data-lang="vi" onclick="setReportLang('vi')">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setReportLang('en')">🇺🇸 English</button>
+      <button type="button" class="lang-btn" data-lang="ko" onclick="setReportLang('ko')">🇰🇷 한국어</button>
+    </div>
+  </div>
+</nav>
+
+<main class="paper-sheet">
+  <div>
+    <header class="report-header">
+      <div>
+        <div class="brand-title">HFS VINA · INNOVATION TEAM</div>
+        <div class="brand-sub" id="tBrandSub">ĐỀ ÁN CẢI TIẾN HIỆN TRƯỜNG · BÁO CÁO KỸ THUẬT MÔ PHỎNG 3D</div>
+      </div>
+      <div>
+        <table class="meta-table">
+          <tr><th id="tLblName">Tên đề án:</th><td id="tValName">Cải tiến JIG lắp ráp BRM</td></tr>
+          <tr><th id="tLblAuthor">Người đề xuất:</th><td>Nguyễn Hồng Quân · Innovation</td></tr>
+          <tr><th id="tLblDate">Ngày đề xuất:</th><td>12/10/2026</td></tr>
+          <tr><th id="tLblStage">Công đoạn:</th><td>IQC (T2) → Elevator → AGV → UOT (T1)</td></tr>
+        </table>
+      </div>
+    </header>
+
+    <div class="report-title-block">
+      <h1 class="report-title" id="tReportTitle">SO SÁNH BÀN THAO TÁC CŨ VÀ MỚI TRONG QUY TRÌNH LẮP RÁP BRM CÔNG ĐOẠN UOT</h1>
+      <p class="report-desc" id="tReportDesc">Đánh giá phương án vận chuyển từ IQC Tầng 2 qua thang máy xuống xe AGV Tầng 1 vào 5 Line lắp ráp UOT (Máy 1–3) với 2 loại JIG.</p>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-box">
+        <div class="ba-head old" id="tOldHead">TRƯỚC CẢI TIẾN · BÀN THAO TÁC CŨ (90×110×100 cm)</div>
+        <div class="ba-imgs">
+          <img src="assets/cart_old_loaded.png" alt="Bàn thao tác cũ đặt BRM">
+          <img src="assets/uot_assembly_old.png" alt="2 công nhân bê BRM">
+        </div>
+        <div class="ba-text" id="tOldText">
+          <b>Vấn đề:</b> JIG cũ nguyên khối 90×110×100 cm không tách đôi và không có cơ cấu nâng hạ. Khi AGV chuyển đến đầu Line UOT, cần <b>3 công nhân (2 người bê nặng + 1 người cố định Screw)</b> lắp từng cụm BRM vào Máy 1, gây mỏi sức lao động và thời gian thao tác (ST) cao.
+        </div>
+      </div>
+      <div class="ba-box">
+        <div class="ba-head new" id="tNewHead">SAU CẢI TIẾN · BÀN THAO TÁC MỚI (2× 45×110×100 cm + PÍT TÔNG)</div>
+        <div class="ba-imgs">
+          <img src="assets/cart_new_split_lift.png" alt="Bàn thao tác mới có pít tông">
+          <img src="assets/uot_assembly_new.png" alt="1 công nhân đẩy xe mới vào máy">
+        </div>
+        <div class="ba-text" id="tNewText">
+          <b>Cải tiến &amp; Hiệu quả:</b> Gồm 2 xe độc lập (45×110×100 cm/xe) có chốt ghép đôi khi đi thang máy và <b>1 chuyến AGV</b>. Tới đầu Line UOT <b>tách đôi JIG</b>, đẩy vào máy rồi <b>quay 90°</b> và dùng <b>Pít tông nâng hạ</b> khớp cao độ lắp ráp — <b>chỉ cần 1 công nhân</b>, loại bỏ hoàn toàn bước bê nặng.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3 id="tSec1">1. BẢNG SO SÁNH THÔNG SỐ &amp; HIỆU QUẢ (TRƯỚC vs SAU CẢI TIẾN)</h3>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th id="thCrit">Hạng mục so sánh</th>
+            <th id="thOld">Phương pháp Cũ (JIG Cũ)</th>
+            <th id="thNew">Phương pháp Mới (JIG Cải tiến)</th>
+          </tr>
+        </thead>
+        <tbody id="tCompBody">
+          <tr><td>Kích thước bàn thao tác</td><td>1 khối nguyên: 90 × 110 × 100 cm (chở 2 bộ BRM)</td><td>2 xe độc lập ghép đôi: 2 × (45 × 110 × 100 cm)</td></tr>
+          <tr><td>Tương thích xe AGV (110×73×25 cm)</td><td>1 chuyến AGV cho 2 bộ BRM</td><td>Ghép đôi bằng chốt liên kết → vẫn đi 1 chuyến AGV</td></tr>
+          <tr><td>Cơ cấu nâng hạ cao độ</td><td class="bad">Không có (cố định 100 cm)</td><td class="good">Có hệ thống 4 Pít tông nâng hạ chỉnh cao độ</td></tr>
+          <tr><td>Thao tác Lift JIG (Bê nặng)</td><td class="bad">Bắt buộc bê tay từ đầu Line vào Máy 1–3</td><td class="good">Loại bỏ 100% · đẩy xe thẳng vào máy trượt lắp</td></tr>
+          <tr><td>Số lượng công nhân tại UOT</td><td class="bad">2 công nhân cùng bê &amp; giữ thăng bằng</td><td class="good">Chỉ cần 1 công nhân (giảm 50% nhân lực)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-block">
+      <h3 id="tSec2">2. QUY TRÌNH DI CHUYỂN &amp; LẮP RÁP 5 BƯỚC (TẦNG 2 IQC → TẦNG 1 UOT)</h3>
+      <div class="proc-row" id="tProcRow">
+        <div class="proc-cell"><b>1. Khu vực IQC (T2)</b>1. Ngoại quan &amp; kiểm tra tại bàn test.<br>2. Transfer BRM lên bàn thao tác.</div>
+        <div class="proc-cell"><b>2. Di chuyển T2 → T1</b>Đẩy bàn thao tác vào thang máy &amp; chuyển xuống Tầng 1.</div>
+        <div class="proc-cell"><b>3. AGV Tầng 1</b>Xe AGV (110×73×25 cm) vào thang máy đón bàn thao tác ra Line UOT (1–5).</div>
+        <div class="proc-cell"><b>4. Di chuyển vào Line</b>Cũ: Dừng đầu line, 2 CN bê.<br>Mới: 1 CN tách đôi đẩy vào Máy 1–3.</div>
+        <div class="proc-cell"><b>5. Lắp ráp UOT</b>Cũ: 2 CN nâng giữ vào tủ.<br>Mới: Chỉnh Pít tông nâng hạ &amp; đẩy vào máy.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="report-footer">
+    <div class="sign-box">
+      <span id="tSign1Lbl">Người Đề Xuất Đề Án:</span>
+      <b>Nguyễn Hồng Quân</b>
+      <small id="tSign1Role">Innovation Team · HFS VINA</small>
+    </div>
+    <div class="sign-box">
+      <span id="tSign2Lbl">Bộ Phận Thực Thi:</span>
+      <b>HFS VINA INNOVATION TEAM</b>
+      <small id="tSign2Role">Giải Pháp Cải Tiến &amp; Mô Phỏng 3D</small>
+    </div>
+  </footer>
+</main>
+
+<script>
+const DICT = {
+  vi: {
+    back: 'Quay lại Mô phỏng 3D', hub: 'Cổng Tổng', print: 'In Báo Cáo / Lưu PDF',
+    tip: '💡 Chọn "Lưu dưới dạng PDF" (Save as PDF) khi in',
+    brandSub: 'ĐỀ ÁN CẢI TIẾN HIỆN TRƯỜNG · BÁO CÁO KỸ THUẬT MÔ PHỎNG 3D',
+    lblName: 'Tên đề án:', valName: 'Cải tiến JIG lắp ráp BRM', lblAuthor: 'Người đề xuất:', lblDate: 'Ngày đề xuất:', lblStage: 'Công đoạn:',
+    reportTitle: 'SO SÁNH BÀN THAO TÁC CŨ VÀ MỚI TRONG QUY TRÌNH LẮP RÁP BRM CÔNG ĐOẠN UOT',
+    reportDesc: 'Đánh giá phương án vận chuyển từ IQC Tầng 2 qua thang máy xuống xe AGV Tầng 1 vào 5 Line lắp ráp UOT (Máy 1–3) với 2 loại JIG.',
+    oldHead: 'TRƯỚC CẢI TIẾN · BÀN THAO TÁC CŨ (90×110×100 cm)',
+    oldText: '<b>Vấn đề:</b> JIG cũ nguyên khối 90×110×100 cm không tách đôi và không có cơ cấu nâng hạ. Khi AGV chuyển đến đầu Line UOT, cần <b>3 công nhân (2 người bê nặng + 1 người cố định Screw)</b> lắp từng cụm BRM vào Máy 1, gây mỏi sức lao động và thời gian thao tác (ST) cao.',
+    newHead: 'SAU CẢI TIẾN · BÀN THAO TÁC MỚI (2× 45×110×100 cm + PÍT TÔNG)',
+    newText: '<b>Cải tiến & Hiệu quả:</b> Gồm 2 xe độc lập (45×110×100 cm/xe) có chốt ghép đôi khi đi thang máy và <b>1 chuyến AGV</b>. Tới đầu Line UOT <b>tách đôi JIG</b>, đẩy vào máy rồi <b>quay 90°</b> và dùng <b>Pít tông nâng hạ</b> khớp cao độ lắp ráp — <b>chỉ cần 1 công nhân</b>, loại bỏ hoàn toàn bước bê nặng.',
+    sec1: '1. BẢNG SO SÁNH THÔNG SỐ & HIỆU QUẢ (TRƯỚC vs SAU CẢI TIẾN)',
+    thCrit: 'Hạng mục so sánh', thOld: 'Phương pháp Cũ (JIG Cũ)', thNew: 'Phương pháp Mới (JIG Cải tiến)',
+    rows: [
+      ['Kích thước bàn thao tác', '1 khối nguyên: 90 × 110 × 100 cm (chở 2 bộ BRM)', '2 xe độc lập ghép đôi: 2 × (45 × 110 × 100 cm)'],
+      ['Tương thích xe AGV (110×73×25 cm)', '1 chuyến AGV cho 2 bộ BRM', 'Ghép đôi bằng chốt liên kết → vẫn đi 1 chuyến AGV'],
+      ['Cơ cấu nâng hạ cao độ', '<span class="bad">Không có (cố định 100 cm)</span>', '<span class="good">Có hệ thống 4 Pít tông nâng hạ chỉnh cao độ</span>'],
+      ['Thao tác Lift JIG (Bê nặng)', '<span class="bad">Bắt buộc bê tay từ đầu Line vào Máy 1</span>', '<span class="good">Loại bỏ 100% · đẩy vào máy, quay 90° trượt lắp</span>'],
+      ['Số lượng công nhân tại UOT', '<span class="bad">3 công nhân (2 bê nặng + 1 cố định Screw)</span>', '<span class="good">Chỉ cần 1 công nhân (giảm từ 3 xuống 1 người)</span>']
+    ],
+    sec2: '2. QUY TRÌNH DI CHUYỂN & LẮP RÁP 5 BƯỚC (TẦNG 2 IQC → TẦNG 1 UOT)',
+    procs: [
+      ['1. Khu vực IQC (T2)', '1. Ngoại quan & kiểm tra tại bàn test.<br>2. Transfer BRM lên bàn thao tác.'],
+      ['2. Di chuyển T2 → T1', 'Đẩy bàn thao tác vào thang máy & chuyển xuống Tầng 1.'],
+      ['3. AGV Tầng 1', 'Xe AGV (110×73×25 cm) vào thang máy đón bàn thao tác ra Line UOT (1–5).'],
+      ['4. Di chuyển vào Line', 'Cũ: Dừng đầu line, 2 CN bê + 1 CN vít.<br>Mới: 1 CN tách đôi đẩy tới Máy 1 & quay 90°.'],
+      ['5. Lắp ráp UOT', 'Cũ: 2 CN giữ nặng, 1 CN bắt Screw.<br>Mới: Chỉnh Pít tông nâng hạ & trượt vào Máy 1.']
+    ],
+    sign1Lbl: 'Người Đề Xuất Đề Án:', sign1Role: 'Innovation Team · HFS VINA',
+    sign2Lbl: 'Bộ Phận Thực Thi:', sign2Role: 'Giải Pháp Cải Tiến & Mô Phỏng 3D'
+  },
+  en: {
+    back: 'Back to 3D Simulation', hub: 'Main Portal', print: 'Print / Save PDF',
+    tip: '💡 Tip: Select "Save as PDF" as destination printer',
+    brandSub: 'WORKPLACE IMPROVEMENT PROPOSAL · 3D SIMULATION TECHNICAL REPORT',
+    lblName: 'Proposal:', valName: 'BRM Assembly JIG Improvement', lblAuthor: 'Proposer:', lblDate: 'Date:', lblStage: 'Scope:',
+    reportTitle: 'COMPARISON OF OLD VS. NEW WORKSTATION CARTS IN UOT BRM ASSEMBLY',
+    reportDesc: 'Evaluation of material flow from Floor 2 IQC via elevator to Floor 1 AGV and into 5 UOT Assembly Lines (Machines 1–3).',
+    oldHead: 'BEFORE · OLD FIXED CART (90×110×100 cm)',
+    oldText: '<b>Problem:</b> The old rigid 90×110×100 cm cart cannot split or adjust height. Once delivered to the UOT line head by AGV, <b>3 workers (2 heavy-lifting + 1 screw fastening)</b> are required to install BRM into Machine 1, causing fatigue and high Standard Time (ST).',
+    newHead: 'AFTER · NEW SPLIT LIFT CART (2× 45×110×100 cm + PISTONS)',
+    newText: '<b>Improvement & Impact:</b> Two independent 45×110×100 cm carts lock together for elevator and <b>single AGV transit</b>. At the UOT line head, <b>1 worker uncouples</b> the carts, pushes to Machine 1, <b>rotates 90°</b>, and uses <b>Lift Pistons</b> to align height — zero heavy lifting!',
+    sec1: '1. TECHNICAL & ERGONOMIC COMPARISON (BEFORE vs. AFTER)',
+    thCrit: 'Criteria', thOld: 'Old Method (Old Cart)', thNew: 'New Method (Split Lift Cart)',
+    rows: [
+      ['Cart Dimensions', 'Single rigid frame: 90 × 110 × 100 cm (2 BRM sets)', '2 coupled carts: 2 × (45 × 110 × 100 cm)'],
+      ['AGV Compatibility (110×73×25 cm)', '1 AGV trip per 2 BRM sets', 'Coupled by locking latches → still 1 AGV trip'],
+      ['Height Lift Mechanism', '<span class="bad">None (fixed 100 cm height)</span>', '<span class="good">4-corner Lift Piston system for cabinet alignment</span>'],
+      ['Lift JIG (Manual Heavy Carry)', '<span class="bad">Required from line head to Machine 1</span>', '<span class="good">100% eliminated · roll, turn 90° & slide in</span>'],
+      ['Operators Required at UOT', '<span class="bad">3 operators (2 lifting + 1 screw fastening)</span>', '<span class="good">1 operator only (-67% manpower)</span>']
+    ],
+    sec2: '2. 5-STEP PROCESS FLOW (F2 IQC → F1 UOT ASSEMBLY)',
+    procs: [
+      ['1. F2 IQC Area', '1. Visual & functional test at IQC jig.<br>2. Transfer BRM onto cart.'],
+      ['2. Move F2 → F1', 'Push cart into elevator and descend to Floor 1.'],
+      ['3. F1 AGV Transit', 'AGV (110×73×25 cm) picks up cart at elevator & moves to UOT Lines (1–5).'],
+      ['4. Enter UOT Line', 'Old: Stops at head, 2 workers carry.<br>New: 1 worker splits & pushes to M1–M3.'],
+      ['5. UOT Assembly', 'Old: 2 workers lift into cabinet.<br>New: Lift pistons match slot & slide in.']
+    ],
+    sign1Lbl: 'Proposed By:', sign1Role: 'Innovation Team · HFS VINA',
+    sign2Lbl: 'Executed By:', sign2Role: 'Innovation & 3D Simulation Team'
+  },
+  ko: {
+    back: '3D 시뮬레이션으로 돌아가기', hub: '메인 포털', print: '보고서 인쇄 / PDF 저장',
+    tip: '💡 팁: 인쇄 대상에서 "PDF로 저장"을 선택하세요',
+    brandSub: '우수 개선 과제 · 3D 시뮬레이션 기술 보고서',
+    lblName: '제안명:', valName: 'BRM 조립 JIG 개선', lblAuthor: '제안자:', lblDate: '제안 일자:', lblStage: '공정 범위:',
+    reportTitle: 'UOT 공정 BRM 조립용 기존 JIG vs 개선 분리·승강형 JIG 비교 보고서',
+    reportDesc: '2층 IQC 검사 → 엘리베이터 → 1층 AGV 이송 → UOT 조립라인(Line 1~5, 설비 1~3호기) 전 공정 비교 평가.',
+    oldHead: '개선 전 · 기존 작업 대차 (90×110×100 cm)',
+    oldText: '<b>문제점:</b> 기존 일체형 JIG(90×110×100 cm)는 분리 및 높이 조절이 불가하여 UOT 라인 선두 정차 후 <b>총 3명(2명 중량물 운반 + 1명 Screw 고정)</b>이 1호기에 조립해야 하므로 작업 부하와 ST가 높습니다.',
+    newHead: '개선 후 · 신규 분리·승강 JIG (2× 45×110×100 cm + 피스톤)',
+    newText: '<b>개선 및 효과:</b> 독립 대차 2대(45×110×100 cm/대)를 래치로 결합하여 엘리베이터 및 <b>AGV 1회 이송</b>을 유지하고, UOT 라인에서 <b>분리</b> 후 1호기 앞에서 <b>90° 회전</b> 및 <b>승강 피스톤</b>으로 높이를 맞춰 <b>1명의 작업자</b>가 무중량 조립합니다.',
+    sec1: '1. 개선 전후 사양 및 효과 비교표',
+    thCrit: '비교 항목', thOld: '기존 방식 (기존 JIG)', thNew: '개선 방식 (분리·승강 JIG)',
+    rows: [
+      ['대차 규격', '일체형 단일 대차: 90 × 110 × 100 cm (2세트 적재)', '독립 2단 결합형: 2 × (45 × 110 × 100 cm)'],
+      ['AGV(110×73×25 cm) 호환성', 'BRM 2세트당 AGV 1회 운반', '래치 결합 상태로 동일하게 AGV 1회 운반'],
+      ['높이 승강 기구', '<span class="bad">없음 (고정 높이 100 cm)</span>', '<span class="good">4코너 승강 피스톤으로 설비 높이 정밀 맞춤</span>'],
+      ['Lift JIG (중량물 인양)', '<span class="bad">라인 선두~1호기 간 수작업 운반 필수</span>', '<span class="good">100% 제거 · 90° 회전 후 슬라이드 조립</span>'],
+      ['UOT 조립 투입 인력', '<span class="bad">작업자 3명 (2인 운반 + 1인 Screw 고정)</span>', '<span class="good">작업자 1명만으로 조립 가능 (-67%)</span>']
+    ],
+    sec2: '2. 표준 5단계 이동 및 조립 프로세스 (2층 IQC → 1층 UOT)',
+    procs: [
+      ['1. 2층 IQC 구역', '1. 테스트 지그 외관·기능 검사.<br>2. BRM을 작업 대차로 이적.'],
+      ['2. 2층 → 1층 이동', '대차를 엘리베이터에 탑재하여 1층으로 하강.'],
+      ['3. 1층 AGV 이송', 'AGV(110×73×25 cm)가 1층에서 대차를 받아 UOT 라인으로 운반.'],
+      ['4. 조립 라인 진입', '기존: 선두 정차 후 2인 운반.<br>개선: 1인이 분리 후 1~3호기 진입.'],
+      ['5. UOT 조립', '기존: 2인 인양 삽입.<br>개선: 피스톤 승강 후 슬라이드 삽입.']
+    ],
+    sign1Lbl: '제안자:', sign1Role: 'Innovation Team · HFS VINA',
+    sign2Lbl: '실행 부서:', sign2Role: '혁신팀 & 3D 시뮬레이션'
+  }
+};
+
+function setReportLang(lang) {
+  const d = DICT[lang] || DICT.vi;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const s = (id, v, html) => { const el = document.getElementById(id); if (el) { if (html) el.innerHTML = v; else el.textContent = v; } };
+  s('tBack', d.back); s('tHub', d.hub); s('tPrint', d.print); s('tTip', d.tip);
+  s('tBrandSub', d.brandSub); s('tLblName', d.lblName); s('tValName', d.valName);
+  s('tLblAuthor', d.lblAuthor); s('tLblDate', d.lblDate); s('tLblStage', d.lblStage);
+  s('tReportTitle', d.reportTitle); s('tReportDesc', d.reportDesc);
+  s('tOldHead', d.oldHead); s('tOldText', d.oldText, true);
+  s('tNewHead', d.newHead); s('tNewText', d.newText, true);
+  s('tSec1', d.sec1); s('thCrit', d.thCrit); s('thOld', d.thOld); s('thNew', d.thNew);
+  document.getElementById('tCompBody').innerHTML = d.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  s('tSec2', d.sec2);
+  document.getElementById('tProcRow').innerHTML = d.procs.map(p => `<div class="proc-cell"><b>${p[0]}</b>${p[1]}</div>`).join('');
+  s('tSign1Lbl', d.sign1Lbl); s('tSign1Role', d.sign1Role);
+  s('tSign2Lbl', d.sign2Lbl); s('tSign2Role', d.sign2Role);
+}
+
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get('lang') || (function () { try { return localStorage.getItem('brm_uot_lang') || 'vi'; } catch (e) { return 'vi'; } })();
+  setReportLang(lang);
+  if (params.get('action') === 'print') {
+    window.addEventListener('load', () => setTimeout(() => window.print(), 400));
+  }
+})();
+</script>
+</body>
+</html>
