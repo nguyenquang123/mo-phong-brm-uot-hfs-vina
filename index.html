@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>HFS VINA — Mô Phỏng Lắp Ráp BRM Công Đoạn UOT (Innovation Team)</title>
+  <title>HFS VINA — BRM 조립 JIG 개선 · UOT 공정 3D 시뮬레이션</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap" media="print" onload="this.media='all'">
@@ -203,6 +203,9 @@
     .wifi-modal {
       width: 100%;
       max-width: 560px;
+      max-height: 92svh;
+      display: flex;
+      flex-direction: column;
       background: #ffffff;
       border-radius: 16px;
       border: 1px solid var(--border);
@@ -217,6 +220,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .wifi-modal-body {
@@ -226,6 +230,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      overflow-y: auto;
     }
 
     .wifi-status-pill {
@@ -237,6 +242,8 @@
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       color: #1e40af;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .wifi-status-pill.warn {
@@ -830,6 +837,48 @@
       .projects-grid { grid-template-columns: 1fr; }
       .footer-content { justify-content: center; text-align: center; }
     }
+
+    @media (max-width: 960px) {
+      .container { padding: 14px 12px 24px; }
+      header { margin-bottom: 16px; }
+      h1 { font-size: clamp(20px, 5.2vw, 34px); margin-bottom: 6px; }
+      .subtitle { font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; }
+      .brand-row { gap: 6px; margin-bottom: 8px; }
+      .brand-tag { font-size: 10px; padding: 4px 10px; }
+      .lang-btn, .wifi-share-btn { font-size: 11.5px; padding: 5px 10px; }
+      .meta-strip { padding: 8px 10px; gap: 6px; margin-bottom: 14px; }
+      .meta-item { padding: 2px 6px; }
+      .meta-item dt { font-size: 9.5px; }
+      .meta-item dd { font-size: 12px; }
+      .compare-banner { padding: 14px; margin-bottom: 16px; gap: 10px; }
+      .compare-banner h2 { font-size: 18px; }
+      .compare-banner p { font-size: 12.5px; }
+      .banner-btns { width: 100%; }
+      .btn-banner { flex: 1 1 180px; justify-content: center; padding: 9px 12px; font-size: 12.5px; }
+      .projects-grid { gap: 14px; margin-bottom: 16px; }
+      .image-showcase { height: auto; aspect-ratio: 16 / 9; min-height: 150px; max-height: 220px; padding: 10px 12px; }
+      .canvas-badge { top: 8px; left: 8px; font-size: 9.5px; padding: 3px 8px; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .card-body { padding: 14px 14px 16px; }
+      .card-title { font-size: 19px; margin-bottom: 10px; }
+      .info-block { padding: 10px 12px; margin-bottom: 10px; }
+      .block-text, .impact-list li { font-size: 12.5px; }
+      .spec-line { flex-wrap: wrap; font-size: 11px; margin: 4px 0 12px; }
+      .btn-launch { padding: 11px 14px; font-size: 13px; }
+      .process-card { padding: 14px 12px; margin-bottom: 16px; }
+      .section-title-row h2 { font-size: 17px; }
+      .g-img-wrap { height: auto; aspect-ratio: 16 / 9; padding: 6px; }
+    }
+
+    @media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
+      .container { padding: 10px 12px 16px; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .image-showcase { aspect-ratio: 16 / 9; max-height: 155px; }
+      .process-steps-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+      .p-step { padding: 8px; }
+      .p-step h3 { font-size: 11.5px; }
+      .p-step p { font-size: 10.5px; }
+      .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -846,9 +895,9 @@
       </p>
       <div class="header-actions">
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="vi">🇻🇳 Tiếng Việt</button>
+          <button type="button" class="lang-btn" data-lang="vi">🇻🇳 Tiếng Việt</button>
           <button type="button" class="lang-btn" data-lang="en">🇺🇸 English</button>
-          <button type="button" class="lang-btn" data-lang="ko">🇰🇷 한국어</button>
+          <button type="button" class="lang-btn active" data-lang="ko">🇰🇷 한국어</button>
         </div>
         <button type="button" class="wifi-share-btn" id="btnShareWifi" onclick="openShareModal()">📡 Link Local Wi-Fi</button>
       </div>
@@ -1221,8 +1270,8 @@
       ['g1c','g1c','html'],['g2c','g2c','html'],['g3c','g3c','html'],['g4c','g4c','html']
     ];
 
-    function setLang(lang) {
-      const t = I18N[lang] || I18N.vi;
+    function setLang(lang, persist) {
+      const t = I18N[lang] || I18N.ko;
       document.documentElement.lang = lang;
       htmlIds.forEach(([id, key, mode]) => {
         const el = document.getElementById(id);
@@ -1233,17 +1282,23 @@
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === lang);
       });
-      try { localStorage.setItem('brm_uot_lang', lang); } catch (e) {}
+      if (persist) {
+        try { localStorage.setItem('brm_uot_lang_user', lang); } catch (e) {}
+      }
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+      btn.addEventListener('click', () => setLang(btn.dataset.lang, true));
     });
 
-    const saved = (function () { try { return localStorage.getItem('brm_uot_lang') || 'vi'; } catch (e) { return 'vi'; } })();
-    setLang(saved);
+    const urlLang = (new URLSearchParams(window.location.search)).get('lang');
+    const saved = (function () {
+      if (urlLang && I18N[urlLang]) return urlLang;
+      try { return localStorage.getItem('brm_uot_lang_user') || 'ko'; } catch (e) { return 'ko'; }
+    })();
+    setLang(saved, false);
 
-    function currentLangCode() { return document.documentElement.lang || 'vi'; }
+    function currentLangCode() { return document.documentElement.lang || 'ko'; }
 
     function setShareUrls(base) {
       document.getElementById('inpShareHub').value = `${base}/simulation.html?mode=new`;
@@ -1282,8 +1337,9 @@
           }
         } catch (e) {}
       }
+      const currLbl = lang === 'ko' ? '🔗 현재 링크:' : lang === 'en' ? '🔗 Current link:' : '🔗 Link hiện tại:';
       pill.className = 'wifi-status-pill';
-      pill.innerHTML = `🔗 Link hiện tại: <code>${siteBase}</code>`;
+      pill.innerHTML = `${currLbl} <code>${siteBase}</code>`;
       setShareUrls(siteBase);
     };
 

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="ko">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>HFS VINA — Mô Phỏng 3D Lắp Ráp BRM Công Đoạn UOT</title>
+  <title>HFS VINA — UOT 공정 BRM 조립 3D 시뮬레이션</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -151,6 +151,8 @@
       border: 1px solid #bfdbfe;
       color: #1e40af;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .share-status.warn {
@@ -1295,6 +1297,68 @@
       color: var(--muted);
       font-weight: 500
     }
+
+    @media (max-width: 767px) {
+      .page { padding: 8px 8px 18px; gap: 8px; }
+      .master-top-bar { padding: 6px 8px; gap: 6px; }
+      .top-bar-left, .top-bar-right { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .top-bar-left::-webkit-scrollbar, .top-bar-right::-webkit-scrollbar, .views::-webkit-scrollbar { display: none; }
+      .top-btn, .mode-btn, .lang button { font-size: 11px; padding: 4px 8px; flex-shrink: 0; }
+      .tb-main { padding: 10px 12px; }
+      h1 { font-size: clamp(20px, 5.4vw, 28px); }
+      .sub { font-size: 12px; }
+      .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tb-grid div { padding: 7px 10px; }
+      .vp { height: auto; aspect-ratio: 16 / 9; min-height: 205px; max-height: 48svh; }
+      .hud.tl { top: 6px; left: 6px; right: 6px; gap: 4px; }
+      .chip { padding: 2px 8px 2px 4px; gap: 5px; }
+      .chip b { font-size: 10px; padding: 1px 6px; }
+      .chip span { font-size: 10.5px; max-width: 55vw; }
+      .mode-pill, .zone-pill { font-size: 10px; padding: 3px 7px; }
+      .hud.br { bottom: 6px; left: 6px; right: 6px; justify-content: flex-start; }
+      .views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .views button { font-size: 10.5px; padding: 4px 7px; white-space: nowrap; flex-shrink: 0; }
+      .controls { padding: 8px; gap: 6px 8px; }
+      .btn { font-size: 12px; padding: 5px 9px; min-height: 32px; }
+      .btn.primary { min-width: 112px; }
+      .seg { height: 28px; font-size: 10.5px; }
+      .tg { font-size: 11.5px; }
+      .kpi { padding: 8px 10px; }
+      .kpi dd { font-size: 20px; }
+      .lbl .tag { font-size: 10px; padding: 2px 6px 2px 3px; }
+    }
+
+    @media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
+      .page { padding: 6px 8px 12px; gap: 6px; }
+      .master-top-bar { padding: 4px 8px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; }
+      .top-bar-left, .top-bar-right { flex-wrap: nowrap; flex-shrink: 0; }
+      .top-btn, .mode-btn, .lang button { font-size: 10.5px; padding: 3px 7px; }
+      .tb { grid-template-columns: minmax(0, 1fr) auto; }
+      .tb-main { padding: 6px 10px; }
+      h1 { font-size: 17px; }
+      .sub { font-size: 11px; margin-top: 2px; line-height: 1.35; }
+      .tb-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); border-left: 1px solid var(--line); border-top: 0; }
+      .tb-grid div { padding: 4px 8px; }
+      .tb-grid dt { font-size: 9px; }
+      .tb-grid dd { font-size: 10.5px; }
+      .vp { width: 100%; height: clamp(215px, calc(100svh - 96px), 400px); }
+      .hud.tl { top: 6px; left: 6px; right: 6px; gap: 4px; }
+      .chip b { font-size: 10px; padding: 1px 6px; }
+      .chip span, .mode-pill, .zone-pill { font-size: 10px; }
+      .hud.br { bottom: 6px; left: 6px; right: 6px; justify-content: flex-start; }
+      .views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .views button { font-size: 10.5px; padding: 3px 7px; white-space: nowrap; flex-shrink: 0; }
+      .hint { display: none; }
+      .controls { padding: 6px 8px; gap: 6px 8px; }
+      .btn { font-size: 11px; padding: 4px 8px; min-height: 30px; }
+      .btn.primary { min-width: 100px; }
+      .seg { height: 26px; font-size: 10px; }
+      .speed { min-height: 30px; font-size: 11px; padding: 4px 6px; }
+      .tg { font-size: 11px; }
+      .tele { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 8px; }
+      .kpi { padding: 6px 8px; }
+      .kpi dd { font-size: 19px; }
+    }
   </style>
 </head>
 
@@ -1400,9 +1464,9 @@
       </div>
       <div class="top-bar-right">
         <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+          <button type="button" data-lang="vi" aria-pressed="false">🇻🇳 Tiếng Việt</button>
           <button type="button" data-lang="en" aria-pressed="false">🇺🇸 English</button>
-          <button type="button" data-lang="ko" aria-pressed="false">🇰🇷 한국어</button>
+          <button type="button" data-lang="ko" aria-pressed="true">🇰🇷 한국어</button>
         </div>
       </div>
     </nav>
@@ -1922,11 +1986,15 @@
         }
       };
 
-      let LANG = (function () { try { return localStorage.getItem('brm_uot_lang') || 'vi'; } catch (e) { return 'vi'; } })();
-      if (!L10N[LANG]) LANG = 'vi';
+      const urlParams = new URLSearchParams(window.location.search);
+      let LANG = (function () {
+        const q = urlParams.get('lang');
+        if (q && L10N[q]) return q;
+        try { return localStorage.getItem('brm_uot_lang_user') || 'ko'; } catch (e) { return 'ko'; }
+      })();
+      if (!L10N[LANG]) LANG = 'ko';
       let T = L10N[LANG];
 
-      const urlParams = new URLSearchParams(window.location.search);
       let MODE = urlParams.get('mode');
       if (!['old', 'new', 'compare'].includes(MODE)) MODE = 'new';
 
@@ -3955,7 +4023,8 @@
       }
       function scaleOverviewView(basePos, baseTgt) {
         const aspect = Math.max(0.85, camera.aspect || 2.05);
-        const s = aspect < 2.05 ? Math.min(1.65, 2.05 / aspect) : 1;
+        let s = aspect < 2.05 ? Math.min(1.65, 2.05 / aspect) : 1;
+        if (aspect > 2.25) s = Math.max(s, Math.min(1.3, aspect / 2.25));
         return [
           [
             baseTgt[0] + (basePos[0] - baseTgt[0]) * s,
@@ -4136,7 +4205,7 @@
         if (!L10N[l]) return;
         LANG = l; T = L10N[l];
         document.documentElement.lang = l;
-        try { localStorage.setItem('brm_uot_lang', l); } catch (e) { }
+        try { localStorage.setItem('brm_uot_lang_user', l); } catch (e) { }
         document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
         applyStaticTexts();
         logEl.innerHTML = '';
@@ -4347,8 +4416,9 @@
             }
           } catch (e) { }
         }
+        const currLbl = LANG === 'ko' ? '🔗 현재 링크:' : LANG === 'en' ? '🔗 Current link:' : '🔗 Link hiện tại:';
         pill.className = 'share-status';
-        pill.innerHTML = `🔗 Link hiện tại: <code>${siteBase}</code>`;
+        pill.innerHTML = `${currLbl} <code>${siteBase}</code>`;
         fillShareInputs(siteBase);
       };
       window.closeShareModal = () => { $('shareModal').style.display = 'none'; };
@@ -4365,6 +4435,8 @@
       };
 
       // Boot
+      document.documentElement.lang = LANG;
+      document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
       applyStaticTexts();
       const initStep = parseInt(urlParams.get('step') || '', 10);
       if (initStep >= 1 && initStep <= 5) {

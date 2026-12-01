@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HFS VINA — Báo Cáo Đề Án Cải Tiến JIG Lắp Ráp BRM (Công Đoạn UOT)</title>
+<title>HFS VINA — BRM 조립 JIG 개선 기술 보고서 (UOT 공정)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap">
@@ -186,6 +186,42 @@ body {
 .sign-box b { display: block; font-size: 9.5pt; color: #0f172a; margin: 2px 0; }
 .sign-box small { display: block; color: #64748b; font-size: 7.3pt; }
 
+@media screen and (max-width: 860px) {
+  .action-bar { padding: 8px 10px; gap: 6px; }
+  .action-left, .action-right { width: 100%; justify-content: space-between; gap: 6px; }
+  .action-btn { padding: 6px 10px; font-size: 11.5px; }
+  .lang-btn { padding: 4px 8px; font-size: 11px; }
+  .paper-sheet {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 12px 10px 18px;
+    box-shadow: none;
+  }
+  .report-header { flex-direction: column; gap: 6px; }
+  .brand-title { font-size: 18px; }
+  .brand-sub { font-size: 10.5px; }
+  .meta-table { font-size: 11px; }
+  .report-title { font-size: 16px; line-height: 1.25; }
+  .report-desc { font-size: 12px; }
+  .ba-head { font-size: 11.5px; padding: 6px 8px; }
+  .ba-imgs img { height: auto; aspect-ratio: 16 / 9; max-height: 150px; }
+  .ba-text { font-size: 11.5px; }
+  .section-block h3 { font-size: 12.5px; }
+  .spec-table { display: block; overflow-x: auto; font-size: 11px; }
+  .proc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 11px; }
+  .report-footer { flex-wrap: wrap; gap: 12px; }
+  .sign-box { font-size: 11.5px; }
+  .sign-box b { font-size: 13px; }
+  .sign-box small { font-size: 10.5px; }
+}
+
+@media screen and (max-width: 560px) {
+  .ba-grid { grid-template-columns: 1fr; }
+  .proc-row { grid-template-columns: 1fr; }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 7mm 9mm; }
   html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
@@ -209,9 +245,9 @@ body {
   <div class="action-right">
     <span style="font-size:12px;color:#94a3b8;" id="tTip">💡 Chọn "Lưu dưới dạng PDF" (Save as PDF) khi in</span>
     <div style="display:flex;gap:4px;">
-      <button type="button" class="lang-btn active" data-lang="vi" onclick="setReportLang('vi')">🇻🇳 Tiếng Việt</button>
-      <button type="button" class="lang-btn" data-lang="en" onclick="setReportLang('en')">🇺🇸 English</button>
-      <button type="button" class="lang-btn" data-lang="ko" onclick="setReportLang('ko')">🇰🇷 한국어</button>
+      <button type="button" class="lang-btn" data-lang="vi" onclick="setReportLang('vi', true)">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setReportLang('en', true)">🇺🇸 English</button>
+      <button type="button" class="lang-btn active" data-lang="ko" onclick="setReportLang('ko', true)">🇰🇷 한국어</button>
     </div>
   </div>
 </nav>
@@ -404,9 +440,12 @@ const DICT = {
   }
 };
 
-function setReportLang(lang) {
-  const d = DICT[lang] || DICT.vi;
+function setReportLang(lang, persist) {
+  const d = DICT[lang] || DICT.ko;
   document.documentElement.lang = lang;
+  if (persist) {
+    try { localStorage.setItem('brm_uot_lang_user', lang); } catch (e) {}
+  }
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   const s = (id, v, html) => { const el = document.getElementById(id); if (el) { if (html) el.innerHTML = v; else el.textContent = v; } };
   s('tBack', d.back); s('tHub', d.hub); s('tPrint', d.print); s('tTip', d.tip);
@@ -425,8 +464,9 @@ function setReportLang(lang) {
 
 (function () {
   const params = new URLSearchParams(window.location.search);
-  const lang = params.get('lang') || (function () { try { return localStorage.getItem('brm_uot_lang') || 'vi'; } catch (e) { return 'vi'; } })();
-  setReportLang(lang);
+  const qLang = params.get('lang');
+  const lang = (qLang && DICT[qLang]) ? qLang : (function () { try { return localStorage.getItem('brm_uot_lang_user') || 'ko'; } catch (e) { return 'ko'; } })();
+  setReportLang(lang, false);
   if (params.get('action') === 'print') {
     window.addEventListener('load', () => setTimeout(() => window.print(), 400));
   }
